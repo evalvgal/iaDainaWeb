@@ -1,0 +1,198 @@
+.targeta-panel {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-vora);
+  border-radius: var(--radi-gran);
+  padding: clamp(1.15rem, 2.4vw, 2rem);
+  -webkit-box-shadow: var(--ombra-suau);
+  box-shadow: var(--ombra-suau);
+}
+
+.targeta-panel h2 {
+  font-size: var(--mida-titol-seccio);
+}
+
+.graella-etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 24vw, 280px), 1fr));
+  gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  margin-top: 1.5rem;
+}
+
+.targeta-acces-rapid {
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid var(--color-vora);
+  border-radius: var(--radi-gran);
+  padding: clamp(1rem, 1.8vw, 1.45rem);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.targeta-acces-rapid:hover {
+  border-color: var(--color-primari);
+  background: var(--color-primari-suau);
+}
+
+.etiqueta-etapa {
+  display: inline-block;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: clamp(0.75rem, 0.14vw + 0.72rem, 0.85rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.etiqueta-infantil { background: var(--color-infantil); }
+.etiqueta-primaria { background: var(--color-primaria); }
+.etiqueta-eso { background: var(--color-eso); }
+.etiqueta-batxillerat { background: var(--color-batxillerat); }
+
+.capcalera-exercici {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-box-align: start;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-vora);
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.capcalera-exercici h2 {
+  margin: 0.35rem 0 0;
+  font-size: var(--mida-titol-seccio);
+}
+
+.llista-detalls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(230px, 32vw, 340px), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.caixa-info {
+  background: #f8fafc;
+  border: 1px solid var(--color-vora);
+  border-radius: var(--radi-mitja);
+  padding: clamp(0.85rem, 1.5vw, 1.15rem);
+}
+
+.caixa-info h3 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(0.9rem, 0.2vw + 0.86rem, 1.05rem);
+  color: var(--color-primari-fosc);
+}
+
+.caixa-info ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-suau);
+  line-height: 1.55;
+}
+
+.zona-demo {
+  margin-top: 1.5rem;
+  padding: clamp(1.1rem, 2vw, 1.65rem);
+  border-radius: var(--radi-gran);
+  background: var(--color-accent-suau);
+  border: 2px dashed #5eead4;
+}
+
+.zona-demo h3 {
+  margin-top: 0;
+  color: #115e59;
+}
+
+.duc-numero {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  text-align: center;
+  margin: 0.5rem 0;
+  letter-spacing: 0.08em;
+}
+
+.duc-lletres {
+  text-align: center;
+  font-size: clamp(1rem, 1.2vw + 0.85rem, 1.4rem);
+  font-weight: 700;
+  color: var(--color-primari-fosc);
+  min-height: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.duc-columnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .duc-columnes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.duc-casella {
+  background: #ffffff;
+  border: 2px solid var(--color-vora);
+  border-radius: var(--radi-mitja);
+  padding: 1rem;
+  text-align: center;
+}
+
+.duc-casella .lletra {
+  font-size: clamp(1.2rem, 1.5vw, 1.65rem);
+  font-weight: 800;
+}
+
+.duc-casella .xifra {
+  font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+  font-weight: 800;
+  margin: 0.4rem 0;
+}
+
+.controls-demo {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.canvas-infantil {
+  width: 100%;
+  height: var(--alcada-canvas);
+  background: #ffffff;
+  border: 2px solid var(--color-vora);
+  border-radius: var(--radi-mitja);
+  touch-action: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  cursor: crosshair;
+  display: block;
+  margin-bottom: 0.85rem;
+}
