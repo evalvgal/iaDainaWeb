@@ -13,6 +13,34 @@ export const DENOMINADORS_DISPONIBLES = [
   { id: "diferent", nom: "Diferent" }
 ];
 
+export const LECTOESCRIPTURA_OPCIONS = [
+  { id: "nombres", nom: "Nombres" },
+  { id: "lletres", nom: "Lletres" }
+];
+
+export const LECTOESCRIPTURA_CAIXA = [
+  { id: "majuscules", nom: "Majúscules" },
+  { id: "minuscules", nom: "Minúscules" }
+];
+
+export const NOMBRES_0_A_9 = Array.from({ length: 10 }, (_, i) => ({
+  id: String(i),
+  nom: String(i),
+  simbol: String(i)
+}));
+
+export const LLETRES_A_Z_MAJUSCULES = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (lletra) => ({
+  id: lletra,
+  nom: lletra,
+  simbol: lletra
+}));
+
+export const LLETRES_A_Z_MINUSCULES = Array.from("abcdefghijklmnopqrstuvwxyz", (lletra) => ({
+  id: lletra,
+  nom: lletra,
+  simbol: lletra
+}));
+
 export const CATALEG_EDUCATIU = {
   infantil: {
     id: "infantil",
@@ -20,7 +48,7 @@ export const CATALEG_EDUCATIU = {
     teMateries: false,
     exercicis: [
       { id: "dibuix-animat", nom: "Dibuix animat", demoTipus: "dibuix" },
-      { id: "lectoescriptura", nom: "Lectoescriptura", demoTipus: null }
+      { id: "lectoescriptura", nom: "Lectoescriptura", demoTipus: "lectoescriptura", teLectoescriptura: true }
     ]
   },
 

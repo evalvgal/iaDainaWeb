@@ -244,3 +244,68 @@ body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions.amb-denomi
   -webkit-flex-shrink: 0;
   flex-shrink: 0;
 }
+
+.barra-desplegables.amb-lectoescriptura {
+  --mida-label-sel: 0.62rem;
+  --mida-text-sel: 0.78rem;
+  --alcada-sel: 33px;
+  --padding-h-sel: 0.42rem;
+  --padding-dret-sel: 1.45rem;
+}
+
+.barra-desplegables.amb-lectoescriptura.amb-subnivells {
+  --mida-label-sel: 0.56rem;
+  --mida-text-sel: 0.72rem;
+  --alcada-sel: 31px;
+  --padding-h-sel: 0.35rem;
+  --padding-dret-sel: 1.3rem;
+}
+
+body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-lectoescriptura {
+  --mida-label-sel: 0.48rem;
+  --mida-text-sel: 0.6rem;
+  --alcada-sel: 26px;
+  --padding-h-sel: 0.2rem;
+  --padding-dret-sel: 0.95rem;
+}
+
+body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-lectoescriptura.amb-subnivells {
+  --mida-label-sel: 0.44rem;
+  --mida-text-sel: 0.55rem;
+  --alcada-sel: 25px;
+  --padding-h-sel: 0.16rem;
+  --padding-dret-sel: 0.88rem;
+}
+
+body.mode-lectoescriptura .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.accions-capcalera.amb-eines-lectoescriptura {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.eines-lectoescriptura-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.eines-lectoescriptura-capcalera.ocult {
+  display: none;
+}

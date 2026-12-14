@@ -15,7 +15,7 @@
 <body data-perfil-pantalla="escriptori" data-orientacio="horitzontal">
   <header class="capcalera-app" role="banner">
     <div class="contenidor-capcalera">
-      <nav class="barra-desplegables" aria-label="Selecció d'etapa, matèria, exercici, operació i denominador">
+      <nav class="barra-desplegables" aria-label="Selecció d'etapa, matèria, exercici i opcions d'activitat">
         <div class="camp-selector">
           <label for="select-etapa">1. Etapa educativa</label>
           <select id="select-etapa">
@@ -41,6 +41,31 @@
           </select>
         </div>
 
+        <!-- Lectoescriptura: 3.Què vols treballar? (Nombres / Lletres) -->
+        <div class="camp-selector ocult" id="contenidor-lecto-tipus">
+          <label for="select-lecto-tipus">3.Què vols treballar?</label>
+          <select id="select-lecto-tipus" disabled>
+            <option value="">-- Selecciona què vols treballar --</option>
+          </select>
+        </div>
+
+        <!-- Lectoescriptura -> Lletres: Majúscules o Minúscules -->
+        <div class="camp-selector ocult" id="contenidor-lecto-caixa">
+          <label for="select-lecto-caixa">Majúscules / Minúscules</label>
+          <select id="select-lecto-caixa" disabled>
+            <option value="">-- Selecciona Majúscules o Minúscules --</option>
+          </select>
+        </div>
+
+        <!-- Lectoescriptura -> Nombres (0-9) o Lletres (A-Z / a-z) -->
+        <div class="camp-selector ocult" id="contenidor-lecto-element">
+          <label for="select-lecto-element" id="label-lecto-element">Element</label>
+          <select id="select-lecto-element" disabled>
+            <option value="">-- Selecciona --</option>
+          </select>
+        </div>
+
+        <!-- Matemàtiques Primària: Operacions -->
         <div class="camp-selector ocult" id="contenidor-operacio">
           <label for="select-operacio">4. Operacions</label>
           <select id="select-operacio" disabled>
@@ -48,6 +73,7 @@
           </select>
         </div>
 
+        <!-- Matemàtiques Primària (Fraccions): Denominador -->
         <div class="camp-selector ocult" id="contenidor-denominador">
           <label for="select-denominador">5. Denominador</label>
           <select id="select-denominador" disabled>
@@ -58,6 +84,7 @@
 
       <div class="accions-capcalera">
         <div id="eines-dibuix-capcalera" class="eines-dibuix-capcalera ocult"></div>
+        <div id="eines-lectoescriptura-capcalera" class="eines-lectoescriptura-capcalera ocult"></div>
         <div class="accions-globals-capcalera">
           <button type="button" id="btn-pantalla-completa" class="btn-secundari" title="Activar o sortir de pantalla completa (F11)">
             Pantalla completa

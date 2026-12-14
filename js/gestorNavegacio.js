@@ -1,7 +1,12 @@
 import {
   CATALEG_EDUCATIU,
   OPERACIONS_DISPONIBLES,
-  DENOMINADORS_DISPONIBLES
+  DENOMINADORS_DISPONIBLES,
+  LECTOESCRIPTURA_OPCIONS,
+  LECTOESCRIPTURA_CAIXA,
+  NOMBRES_0_A_9,
+  LLETRES_A_Z_MAJUSCULES,
+  LLETRES_A_Z_MINUSCULES
 } from "./catalegEducatiu.js";
 
 export class GestorNavegacio {
@@ -14,6 +19,15 @@ export class GestorNavegacio {
     this.selectMateria = document.getElementById("select-materia");
     this.labelExercici = document.getElementById("label-exercici");
     this.selectExercici = document.getElementById("select-exercici");
+
+    this.contenidorLectoTipus = document.getElementById("contenidor-lecto-tipus");
+    this.selectLectoTipus = document.getElementById("select-lecto-tipus");
+    this.contenidorLectoCaixa = document.getElementById("contenidor-lecto-caixa");
+    this.selectLectoCaixa = document.getElementById("select-lecto-caixa");
+    this.contenidorLectoElement = document.getElementById("contenidor-lecto-element");
+    this.labelLectoElement = document.getElementById("label-lecto-element");
+    this.selectLectoElement = document.getElementById("select-lecto-element");
+
     this.contenidorOperacio = document.getElementById("contenidor-operacio");
     this.selectOperacio = document.getElementById("select-operacio");
     this.contenidorDenominador = document.getElementById("contenidor-denominador");
@@ -23,6 +37,9 @@ export class GestorNavegacio {
       etapaId: "",
       materiaId: "",
       exerciciId: "",
+      lectoTipusId: "",
+      lectoCaixaId: "",
+      lectoElementId: "",
       operacioId: "",
       denominadorId: ""
     };
@@ -43,6 +60,18 @@ export class GestorNavegacio {
       this.seleccionarExercici(this.selectExercici.value);
     });
 
+    this.selectLectoTipus.addEventListener("change", () => {
+      this.seleccionarLectoTipus(this.selectLectoTipus.value);
+    });
+
+    this.selectLectoCaixa.addEventListener("change", () => {
+      this.seleccionarLectoCaixa(this.selectLectoCaixa.value);
+    });
+
+    this.selectLectoElement.addEventListener("change", () => {
+      this.seleccionarLectoElement(this.selectLectoElement.value);
+    });
+
     this.selectOperacio.addEventListener("change", () => {
       this.seleccionarOperacio(this.selectOperacio.value);
     });
@@ -52,17 +81,25 @@ export class GestorNavegacio {
     });
   }
 
+  amagarTotsElsSubdesplegables() {
+    this.amagarDesplegableLectoescriptura();
+    this.amagarDesplegableOperacions();
+    this.amagarDesplegableDenominador();
+  }
+
   seleccionarEtapa(etapaId) {
     this.estat = {
       etapaId,
       materiaId: "",
       exerciciId: "",
+      lectoTipusId: "",
+      lectoCaixaId: "",
+      lectoElementId: "",
       operacioId: "",
       denominadorId: ""
     };
     this.selectEtapa.value = etapaId;
-    this.amagarDesplegableOperacions();
-    this.amagarDesplegableDenominador();
+    this.amagarTotsElsSubdesplegables();
 
     if (!etapaId || !CATALEG_EDUCATIU[etapaId]) {
       this.restaurarDesplegablesInicials();
@@ -106,11 +143,13 @@ export class GestorNavegacio {
   seleccionarMateria(materiaId) {
     this.estat.materiaId = materiaId;
     this.estat.exerciciId = "";
+    this.estat.lectoTipusId = "";
+    this.estat.lectoCaixaId = "";
+    this.estat.lectoElementId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
     this.selectMateria.value = materiaId;
-    this.amagarDesplegableOperacions();
-    this.amagarDesplegableDenominador();
+    this.amagarTotsElsSubdesplegables();
 
     const etapa = CATALEG_EDUCATIU[this.estat.etapaId];
     if (!etapa || !etapa.teMateries || !materiaId || !etapa.materies[materiaId]) {
@@ -133,19 +172,94 @@ export class GestorNavegacio {
 
   seleccionarExercici(exerciciId) {
     this.estat.exerciciId = exerciciId;
+    this.estat.lectoTipusId = "";
+    this.estat.lectoCaixaId = "";
+    this.estat.lectoElementId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
     this.selectExercici.value = exerciciId;
-    this.amagarDesplegableDenominador();
+    this.amagarTotsElsSubdesplegables();
 
     const { exercici } = this.obtenirContextActual();
 
-    if (exercici && exercici.teOperacions) {
+    if (exercici && exercici.teLectoescriptura) {
+      this.mostrarDesplegableLectoTipus();
+    } else if (exercici && exercici.teOperacions) {
       this.mostrarDesplegableOperacions();
-    } else {
-      this.amagarDesplegableOperacions();
     }
 
+    this.notificarCanvi();
+  }
+
+  seleccionarLectoTipus(tipusId) {
+    this.estat.lectoTipusId = tipusId;
+    this.estat.lectoCaixaId = "";
+    this.estat.lectoElementId = "";
+    this.selectLectoTipus.value = tipusId;
+
+    this.amagarDesplegableLectoCaixa();
+    this.amagarDesplegableLectoElement();
+
+    if (tipusId === "nombres") {
+      this.labelLectoElement.textContent = "Nombres (0-9)";
+      this.omplirSelect(
+        this.selectLectoElement,
+        NOMBRES_0_A_9,
+        "-- Selecciona un nombre (0-9) --"
+      );
+      this.selectLectoElement.disabled = false;
+      this.contenidorLectoElement.classList.remove("ocult");
+      this.barraDesplegables.classList.add("amb-subnivells");
+    } else if (tipusId === "lletres") {
+      this.omplirSelect(
+        this.selectLectoCaixa,
+        LECTOESCRIPTURA_CAIXA,
+        "-- Majúscules o Minúscules --"
+      );
+      this.selectLectoCaixa.disabled = false;
+      this.contenidorLectoCaixa.classList.remove("ocult");
+      this.barraDesplegables.classList.add("amb-subnivells");
+    }
+
+    this.notificarCanvi();
+  }
+
+  seleccionarLectoCaixa(caixaId) {
+    this.estat.lectoCaixaId = caixaId;
+    this.estat.lectoElementId = "";
+    this.selectLectoCaixa.value = caixaId;
+
+    if (!caixaId) {
+      this.amagarDesplegableLectoElement();
+      this.notificarCanvi();
+      return;
+    }
+
+    if (caixaId === "majuscules") {
+      this.labelLectoElement.textContent = "Lletres (A-Z)";
+      this.omplirSelect(
+        this.selectLectoElement,
+        LLETRES_A_Z_MAJUSCULES,
+        "-- Selecciona una lletra (A-Z) --"
+      );
+    } else if (caixaId === "minuscules") {
+      this.labelLectoElement.textContent = "Lletres (a-z)";
+      this.omplirSelect(
+        this.selectLectoElement,
+        LLETRES_A_Z_MINUSCULES,
+        "-- Selecciona una lletra (a-z) --"
+      );
+    }
+
+    this.selectLectoElement.disabled = false;
+    this.contenidorLectoElement.classList.remove("ocult");
+    this.barraDesplegables.classList.add("amb-subnivells");
+    this.notificarCanvi();
+  }
+
+  seleccionarLectoElement(elementId) {
+    this.estat.lectoElementId = elementId;
+    this.selectLectoElement.value = elementId;
     this.notificarCanvi();
   }
 
@@ -172,6 +286,39 @@ export class GestorNavegacio {
     this.estat.denominadorId = denominadorId;
     this.selectDenominador.value = denominadorId;
     this.notificarCanvi();
+  }
+
+  mostrarDesplegableLectoTipus() {
+    this.contenidorLectoTipus.classList.remove("ocult");
+    this.barraDesplegables.classList.add("amb-lectoescriptura");
+    this.omplirSelect(
+      this.selectLectoTipus,
+      LECTOESCRIPTURA_OPCIONS,
+      "-- Selecciona què vols treballar --"
+    );
+    this.selectLectoTipus.disabled = false;
+  }
+
+  amagarDesplegableLectoCaixa() {
+    this.contenidorLectoCaixa.classList.add("ocult");
+    this.buidarSelect(this.selectLectoCaixa, "-- Majúscules o Minúscules --");
+    this.selectLectoCaixa.disabled = true;
+  }
+
+  amagarDesplegableLectoElement() {
+    this.contenidorLectoElement.classList.add("ocult");
+    this.buidarSelect(this.selectLectoElement, "-- Selecciona --");
+    this.selectLectoElement.disabled = true;
+  }
+
+  amagarDesplegableLectoescriptura() {
+    this.contenidorLectoTipus.classList.add("ocult");
+    this.barraDesplegables.classList.remove("amb-lectoescriptura");
+    this.barraDesplegables.classList.remove("amb-subnivells");
+    this.buidarSelect(this.selectLectoTipus, "-- Selecciona què vols treballar --");
+    this.selectLectoTipus.disabled = true;
+    this.amagarDesplegableLectoCaixa();
+    this.amagarDesplegableLectoElement();
   }
 
   mostrarDesplegableOperacions() {
@@ -219,6 +366,8 @@ export class GestorNavegacio {
     this.barraDesplegables.classList.remove("sense-materia");
     this.barraDesplegables.classList.remove("amb-operacions");
     this.barraDesplegables.classList.remove("amb-denominador");
+    this.barraDesplegables.classList.remove("amb-lectoescriptura");
+    this.barraDesplegables.classList.remove("amb-subnivells");
     this.labelExercici.textContent = "3. Exercici / Activitat";
 
     this.buidarSelect(this.selectMateria, "-- Selecciona primer l'etapa --");
@@ -248,7 +397,17 @@ export class GestorNavegacio {
   }
 
   obtenirContextActual() {
-    const { etapaId, materiaId, exerciciId, operacioId, denominadorId } = this.estat;
+    const {
+      etapaId,
+      materiaId,
+      exerciciId,
+      lectoTipusId,
+      lectoCaixaId,
+      lectoElementId,
+      operacioId,
+      denominadorId
+    } = this.estat;
+
     const etapa = etapaId ? CATALEG_EDUCATIU[etapaId] : null;
     const materia = etapa && etapa.teMateries && materiaId ? etapa.materies[materiaId] : null;
 
@@ -257,6 +416,29 @@ export class GestorNavegacio {
       const fontExercicis = etapa.teMateries ? (materia ? materia.exercicis : []) : etapa.exercicis;
       exercici = fontExercicis.find((ex) => ex.id === exerciciId) || null;
     }
+
+    const lectoTipus =
+      exercici && exercici.teLectoescriptura && lectoTipusId
+        ? LECTOESCRIPTURA_OPCIONS.find((t) => t.id === lectoTipusId) || null
+        : null;
+
+    const lectoCaixa =
+      lectoTipus && lectoTipus.id === "lletres" && lectoCaixaId
+        ? LECTOESCRIPTURA_CAIXA.find((c) => c.id === lectoCaixaId) || null
+        : null;
+
+    let fontElements = [];
+    if (lectoTipus && lectoTipus.id === "nombres") {
+      fontElements = NOMBRES_0_A_9;
+    } else if (lectoTipus && lectoTipus.id === "lletres" && lectoCaixa) {
+      fontElements =
+        lectoCaixa.id === "majuscules" ? LLETRES_A_Z_MAJUSCULES : LLETRES_A_Z_MINUSCULES;
+    }
+
+    const lectoElement =
+      lectoElementId && fontElements.length
+        ? fontElements.find((el) => el.id === lectoElementId) || null
+        : null;
 
     const operacio =
       exercici && exercici.teOperacions && operacioId
@@ -272,7 +454,16 @@ export class GestorNavegacio {
         ? DENOMINADORS_DISPONIBLES.find((den) => den.id === denominadorId) || null
         : null;
 
-    return { etapa, materia, exercici, operacio, denominador };
+    return {
+      etapa,
+      materia,
+      exercici,
+      lectoTipus,
+      lectoCaixa,
+      lectoElement,
+      operacio,
+      denominador
+    };
   }
 
   notificarCanvi() {
