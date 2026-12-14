@@ -59,11 +59,11 @@ iaDainaWeb/
 
 Com que s'utilitzen mòduls ES6 (`<script type="module" src="js/app.js">`), convé servir la carpeta amb un servidor HTTP local en lloc d'obrir `index.html` directament amb `file://`:
 
-```bash
+```text
 python -m http.server 8000
 
 
-```bash
+```
 
 Després obre `http://localhost:8000` al navegador.
 
