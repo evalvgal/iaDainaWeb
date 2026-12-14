@@ -23,6 +23,11 @@ export const LECTOESCRIPTURA_CAIXA = [
   { id: "minuscules", nom: "Minúscules" }
 ];
 
+export const ACCENTUACIO_MODES = [
+  { id: "normes", nom: "Normes d'Accent" },
+  { id: "joc", nom: "Mode Joc (Pràctica)" }
+];
+
 export const NOMBRES_0_A_9 = Array.from({ length: 10 }, (_, i) => ({
   id: String(i),
   nom: String(i),
@@ -61,10 +66,10 @@ export const CATALEG_EDUCATIU = {
         id: "llengua",
         nom: "Llengua Catalana",
         exercicis: [
-          { id: "accentuacio-paraules", nom: "Accentuació de paraules", demoTipus: null },
-          { id: "accents-diacritics", nom: "Accents diacrítics", demoTipus: null },
-          { id: "diftongs-hiats", nom: "Diftongs i hiats", demoTipus: null },
-          { id: "regla-duc", nom: "Regla del DUC", demoTipus: null }
+          { id: "accentuacio-paraules", nom: "Accentuació de paraules", demoTipus: "accentuacio", teAccentuacio: true },
+          { id: "accents-diacritics", nom: "Accents diacrítics", demoTipus: "diacritics" },
+          { id: "diftongs-hiats", nom: "Diftongs i hiats", demoTipus: "diftongs-hiats" },
+          { id: "regla-duc", nom: "Regla del DUC", demoTipus: "regla-duc" }
         ]
       },
       matematiques: {

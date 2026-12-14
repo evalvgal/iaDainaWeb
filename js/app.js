@@ -1,150 +1,92 @@
 import { GestorNavegacio } from "./gestorNavegacio.js";
 import { RenderitzadorVistes } from "./renderitzador.js";
 
-function detectarResolucióIPerfil() {
-  const ample = window.innerWidth || document.documentElement.clientWidth || 1024;
-  const alcada = window.innerHeight || document.documentElement.clientHeight || 768;
-  const dpr = window.devicePixelRatio || 1;
-  const orientacio = ample >= alcada ? "horitzontal" : "vertical";
-
-  let perfil = "escriptori";
-  let etiqueta = "Escriptori";
-
-  if (ample < 640) {
-    perfil = "mobil";
-    etiqueta = "Mòbil";
-  } else if (ample < 1024) {
-    perfil = "tauleta";
-    etiqueta = "Tauleta";
-  } else if (ample < 1366) {
-    perfil = "portatil";
-    etiqueta = "Portàtil";
-  } else if (ample >= 1920 || dpr >= 2) {
-    perfil = "pissarra-4k";
-    etiqueta = "Pantalla gran / 4K / Pissarra";
+function obtenirEtiquetaPerfil(esMobil, orientacio) {
+  if (esMobil) {
+    return orientacio === "horitzontal" ? "Mòbil (horitzontal)" : "Mòbil";
   }
+  return orientacio === "horitzontal" ? "Portàtil / Escriptori (horitzontal)" : "Portàtil / Escriptori";
+}
 
-  document.body.setAttribute("data-perfil-pantalla", perfil);
-  document.body.setAttribute("data-orientacio", orientacio);
+function actualitzarPerfilPantalla() {
+  const amplada = window.innerWidth;
+  const alcada = window.innerHeight;
+  const esMobil = amplada < 768 || (amplada < 1024 && alcada > amplada);
+  const orientacio = alcada >= amplada ? "vertical" : "horitzontal";
+
+  document.body.dataset.perfilPantalla = esMobil ? "mobil" : "escriptori";
+  document.body.dataset.orientacio = orientacio;
 
   const infoPantalla = document.getElementById("info-pantalla");
   if (infoPantalla) {
-    infoPantalla.textContent = `${etiqueta} (${ample}×${alcada}px · ${orientacio})`;
+    const etiqueta = obtenirEtiquetaPerfil(esMobil, orientacio);
+    const screenW = window.screen && window.screen.width ? window.screen.width : null;
+    const screenH = window.screen && window.screen.height ? window.screen.height : null;
+    const textPantalla =
+      screenW && screenH && (screenW !== amplada || screenH !== alcada)
+        ? ` · Pantalla ${screenW}×${screenH}px`
+        : "";
+    infoPantalla.textContent = `${etiqueta} (${amplada}×${alcada}px · ${orientacio})${textPantalla}`;
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  actualitzarPerfilPantalla();
+  window.addEventListener("resize", actualitzarPerfilPantalla, { passive: true });
+  window.addEventListener("orientationchange", actualitzarPerfilPantalla, { passive: true });
+
   const zonaPrincipal = document.getElementById("zona-principal");
-  const btnReiniciar = document.getElementById("btn-reiniciar");
   const btnPantallaCompleta = document.getElementById("btn-pantalla-completa");
+  const btnReiniciar = document.getElementById("btn-reiniciar");
 
-  detectarResolucióIPerfil();
-
-  let marcAnimacioResolució = null;
-  const programarDeteccioResolució = () => {
-    if (marcAnimacioResolució) {
-      cancelAnimationFrame(marcAnimacioResolució);
-    }
-    marcAnimacioResolució = requestAnimationFrame(() => {
-      detectarResolucióIPerfil();
-    });
-  };
-
-  window.addEventListener("resize", programarDeteccioResolució);
-  window.addEventListener("orientationchange", programarDeteccioResolució);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", programarDeteccioResolució);
-  }
-
-  let gestor = null;
-  let estatSimulat = false;
+  let navegador = null;
 
   const renderitzador = new RenderitzadorVistes(zonaPrincipal, {
     onAccedirEtapa: (etapaId) => {
-      gestor.seleccionarEtapa(etapaId);
+      if (navegador && typeof navegador.seleccionarEtapa === "function") {
+        navegador.seleccionarEtapa(etapaId);
+      }
     }
   });
 
-  gestor = new GestorNavegacio({
+  navegador = new GestorNavegacio({
     onCanviSeleccio: (context) => {
       renderitzador.renderitzar(context);
     }
   });
 
-  renderitzador.renderitzar(gestor.obtenirContextActual());
+  renderitzador.renderitzar(navegador.obtenirContext ? navegador.obtenirContext() : null);
 
-  btnReiniciar.addEventListener("click", () => {
-    gestor.reiniciar();
-  });
+  if (btnPantallaCompleta) {
+    const actualitzarEstatPantallaCompleta = () => {
+      const activa = Boolean(document.fullscreenElement);
+      btnPantallaCompleta.setAttribute("aria-pressed", String(activa));
+      btnPantallaCompleta.textContent = activa ? "Sortir de pantalla completa" : "Pantalla completa";
+      actualitzarPerfilPantalla();
+    };
 
-  const obtenirElementPantallaCompleta = () =>
-    document.fullscreenElement ||
-    document.webkitFullscreenElement ||
-    document.mozFullScreenElement ||
-    document.msFullscreenElement ||
-    null;
-
-  const actualitzarTextPantallaCompleta = () => {
-    const esPantallaCompleta = Boolean(obtenirElementPantallaCompleta()) || estatSimulat;
-    btnPantallaCompleta.textContent = esPantallaCompleta
-      ? "Sortir de pantalla completa"
-      : "Pantalla completa";
-  };
-
-  ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(
-    (eventName) => {
-      document.addEventListener(eventName, actualitzarTextPantallaCompleta);
-    }
-  );
-
-  const solicitarPantallaCompleta = async (el) => {
-    if (el.requestFullscreen) {
-      return el.requestFullscreen();
-    }
-    if (el.webkitRequestFullscreen) {
-      return el.webkitRequestFullscreen();
-    }
-    if (el.mozRequestFullScreen) {
-      return el.mozRequestFullScreen();
-    }
-    if (el.msRequestFullscreen) {
-      return el.msRequestFullscreen();
-    }
-    throw new Error("Fullscreen API no disponible");
-  };
-
-  const sortirPantallaCompleta = async () => {
-    if (document.exitFullscreen) {
-      return document.exitFullscreen();
-    }
-    if (document.webkitExitFullscreen) {
-      return document.webkitExitFullscreen();
-    }
-    if (document.mozCancelFullScreen) {
-      return document.mozCancelFullScreen();
-    }
-    if (document.msExitFullscreen) {
-      return document.msExitFullscreen();
-    }
-    throw new Error("Exit Fullscreen API no disponible");
-  };
-
-  btnPantallaCompleta.addEventListener("click", async () => {
-    const el = document.documentElement;
-    const actiu = Boolean(obtenirElementPantallaCompleta());
-
-    try {
-      if (!actiu && !estatSimulat) {
-        await solicitarPantallaCompleta(el);
-      } else if (actiu) {
-        await sortirPantallaCompleta();
-      } else {
-        estatSimulat = false;
-        actualitzarTextPantallaCompleta();
+    btnPantallaCompleta.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {
+        // Ignorem si el navegador bloqueja pantalla completa
       }
-    } catch (err) {
-      estatSimulat = !estatSimulat;
-      actualitzarTextPantallaCompleta();
-    }
-  });
+    });
+
+    document.addEventListener("fullscreenchange", actualitzarEstatPantallaCompleta);
+  }
+
+  if (btnReiniciar) {
+    btnReiniciar.addEventListener("click", () => {
+      if (typeof navegador.reiniciar === "function") {
+        navegador.reiniciar();
+      } else if (typeof navegador.reiniciarSeleccio === "function") {
+        navegador.reiniciarSeleccio();
+      }
+    });
+  }
 });

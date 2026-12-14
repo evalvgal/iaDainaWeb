@@ -6,8 +6,15 @@ import {
   LECTOESCRIPTURA_CAIXA,
   NOMBRES_0_A_9,
   LLETRES_A_Z_MAJUSCULES,
-  LLETRES_A_Z_MINUSCULES
+  LLETRES_A_Z_MINUSCULES,
+  ACCENTUACIO_MODES
 } from "./catalegEducatiu.js";
+import { NORMES_ACCENTUACIO } from "./accentuacio.js";
+
+const NORMES_OPCIONS = NORMES_ACCENTUACIO.map((norma, idx) => ({
+  id: String(idx),
+  nom: norma.tipus
+}));
 
 export class GestorNavegacio {
   constructor({ onCanviSeleccio }) {
@@ -28,6 +35,11 @@ export class GestorNavegacio {
     this.labelLectoElement = document.getElementById("label-lecto-element");
     this.selectLectoElement = document.getElementById("select-lecto-element");
 
+    this.contenidorAccMode = document.getElementById("contenidor-accentuacio-mode");
+    this.selectAccMode = document.getElementById("select-accentuacio-mode");
+    this.contenidorAccNorma = document.getElementById("contenidor-accentuacio-norma");
+    this.selectAccNorma = document.getElementById("select-accentuacio-norma");
+
     this.contenidorOperacio = document.getElementById("contenidor-operacio");
     this.selectOperacio = document.getElementById("select-operacio");
     this.contenidorDenominador = document.getElementById("contenidor-denominador");
@@ -40,6 +52,8 @@ export class GestorNavegacio {
       lectoTipusId: "",
       lectoCaixaId: "",
       lectoElementId: "",
+      accModeId: "",
+      accNormaId: "",
       operacioId: "",
       denominadorId: ""
     };
@@ -72,6 +86,14 @@ export class GestorNavegacio {
       this.seleccionarLectoElement(this.selectLectoElement.value);
     });
 
+    this.selectAccMode.addEventListener("change", () => {
+      this.seleccionarAccMode(this.selectAccMode.value);
+    });
+
+    this.selectAccNorma.addEventListener("change", () => {
+      this.seleccionarAccNorma(this.selectAccNorma.value);
+    });
+
     this.selectOperacio.addEventListener("change", () => {
       this.seleccionarOperacio(this.selectOperacio.value);
     });
@@ -83,6 +105,7 @@ export class GestorNavegacio {
 
   amagarTotsElsSubdesplegables() {
     this.amagarDesplegableLectoescriptura();
+    this.amagarDesplegableAccentuacio();
     this.amagarDesplegableOperacions();
     this.amagarDesplegableDenominador();
   }
@@ -95,6 +118,8 @@ export class GestorNavegacio {
       lectoTipusId: "",
       lectoCaixaId: "",
       lectoElementId: "",
+      accModeId: "",
+      accNormaId: "",
       operacioId: "",
       denominadorId: ""
     };
@@ -146,6 +171,8 @@ export class GestorNavegacio {
     this.estat.lectoTipusId = "";
     this.estat.lectoCaixaId = "";
     this.estat.lectoElementId = "";
+    this.estat.accModeId = "";
+    this.estat.accNormaId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
     this.selectMateria.value = materiaId;
@@ -175,6 +202,8 @@ export class GestorNavegacio {
     this.estat.lectoTipusId = "";
     this.estat.lectoCaixaId = "";
     this.estat.lectoElementId = "";
+    this.estat.accModeId = "";
+    this.estat.accNormaId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
     this.selectExercici.value = exerciciId;
@@ -184,11 +213,67 @@ export class GestorNavegacio {
 
     if (exercici && exercici.teLectoescriptura) {
       this.mostrarDesplegableLectoTipus();
+    } else if (exercici && exercici.teAccentuacio) {
+      this.mostrarDesplegableAccentuacio();
     } else if (exercici && exercici.teOperacions) {
       this.mostrarDesplegableOperacions();
     }
 
     this.notificarCanvi();
+  }
+
+  seleccionarAccMode(modeId) {
+    this.estat.accModeId = modeId;
+    this.estat.accNormaId = "";
+    this.selectAccMode.value = modeId;
+
+    if (modeId === "normes") {
+      this.omplirSelect(
+        this.selectAccNorma,
+        NORMES_OPCIONS,
+        "-- Selecciona el tipus de norma --"
+      );
+      this.selectAccNorma.disabled = false;
+      this.contenidorAccNorma.classList.remove("ocult");
+      this.barraDesplegables.classList.add("amb-subnivells");
+    } else {
+      this.amagarDesplegableAccNorma();
+    }
+
+    this.notificarCanvi();
+  }
+
+  seleccionarAccNorma(normaId) {
+    this.estat.accNormaId = normaId;
+    this.selectAccNorma.value = normaId;
+    this.notificarCanvi();
+  }
+
+  mostrarDesplegableAccentuacio() {
+    this.contenidorAccMode.classList.remove("ocult");
+    this.barraDesplegables.classList.add("amb-accentuacio");
+    this.omplirSelect(
+      this.selectAccMode,
+      ACCENTUACIO_MODES,
+      "-- Selecciona el mode --"
+    );
+    this.selectAccMode.disabled = false;
+    this.amagarDesplegableAccNorma();
+  }
+
+  amagarDesplegableAccNorma() {
+    this.contenidorAccNorma.classList.add("ocult");
+    this.buidarSelect(this.selectAccNorma, "-- Selecciona la norma --");
+    this.selectAccNorma.disabled = true;
+  }
+
+  amagarDesplegableAccentuacio() {
+    this.contenidorAccMode.classList.add("ocult");
+    this.barraDesplegables.classList.remove("amb-accentuacio");
+    this.barraDesplegables.classList.remove("amb-subnivells");
+    this.buidarSelect(this.selectAccMode, "-- Selecciona el mode --");
+    this.selectAccMode.disabled = true;
+    this.amagarDesplegableAccNorma();
   }
 
   seleccionarLectoTipus(tipusId) {
@@ -367,6 +452,7 @@ export class GestorNavegacio {
     this.barraDesplegables.classList.remove("amb-operacions");
     this.barraDesplegables.classList.remove("amb-denominador");
     this.barraDesplegables.classList.remove("amb-lectoescriptura");
+    this.barraDesplegables.classList.remove("amb-accentuacio");
     this.barraDesplegables.classList.remove("amb-subnivells");
     this.labelExercici.textContent = "3. Exercici / Activitat";
 
@@ -404,6 +490,8 @@ export class GestorNavegacio {
       lectoTipusId,
       lectoCaixaId,
       lectoElementId,
+      accModeId,
+      accNormaId,
       operacioId,
       denominadorId
     } = this.estat;
@@ -440,6 +528,16 @@ export class GestorNavegacio {
         ? fontElements.find((el) => el.id === lectoElementId) || null
         : null;
 
+    const accMode =
+      exercici && exercici.teAccentuacio && accModeId
+        ? ACCENTUACIO_MODES.find((m) => m.id === accModeId) || null
+        : null;
+
+    const accNorma =
+      accMode && accMode.id === "normes" && accNormaId !== ""
+        ? NORMES_OPCIONS.find((n) => n.id === accNormaId) || null
+        : null;
+
     const operacio =
       exercici && exercici.teOperacions && operacioId
         ? OPERACIONS_DISPONIBLES.find((op) => op.id === operacioId) || null
@@ -461,6 +559,8 @@ export class GestorNavegacio {
       lectoTipus,
       lectoCaixa,
       lectoElement,
+      accMode,
+      accNorma,
       operacio,
       denominador
     };
