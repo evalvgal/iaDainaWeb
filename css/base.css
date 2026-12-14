@@ -24,21 +24,22 @@
   --mida-titol-seccio: clamp(1.3rem, 1.1vw + 1.05rem, 1.85rem);
   --mida-selector: clamp(0.84rem, 0.2vw + 0.78rem, 0.94rem);
   --alcada-control: clamp(36px, 3.4vh, 42px);
-  --alcada-canvas: clamp(210px, 30vh, 420px);
+  --alcada-canvas: clamp(320px, 52vh, 620px);
   --alcada-footer: 30px;
 }
 
-/* Ajustos automàtics per perfil de resolució detectat per JS */
 body[data-perfil-pantalla="mobil"] {
   --amplada-maxima: 100%;
   --marge-lateral: 0.75rem;
   --alcada-control: 38px;
+  --alcada-canvas: clamp(280px, 46vh, 460px);
 }
 
 body[data-perfil-pantalla="tauleta"] {
   --amplada-maxima: 96vw;
   --marge-lateral: 1rem;
   --alcada-control: 38px;
+  --alcada-canvas: clamp(320px, 50vh, 540px);
 }
 
 body[data-perfil-pantalla="portatil"] {
@@ -55,7 +56,7 @@ body[data-perfil-pantalla="pissarra-4k"] {
   --mida-titol-seccio: 2rem;
   --mida-selector: 0.98rem;
   --alcada-control: 44px;
-  --alcada-canvas: clamp(320px, 34vh, 520px);
+  --alcada-canvas: clamp(420px, 58vh, 780px);
 }
 
 *,
@@ -91,6 +92,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Mode dibuix: sense scroll vertical, encaixat exactament dins la pantalla */
+body.mode-dibuix {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
 .contenidor-principal {
   -webkit-box-flex: 1;
   -webkit-flex: 1 0 auto;
@@ -98,7 +108,40 @@ body {
   width: 100%;
   max-width: var(--amplada-maxima);
   margin: 0 auto;
-  padding: clamp(1rem, 2vh, 1.6rem) max(var(--marge-lateral), env(safe-area-inset-right)) calc(var(--alcada-footer) + 1.5rem) max(var(--marge-lateral), env(safe-area-inset-left));
+  padding: clamp(0.75rem, 1.4vh, 1.1rem) max(var(--marge-lateral), env(safe-area-inset-right)) calc(var(--alcada-footer) + 0.85rem) max(var(--marge-lateral), env(safe-area-inset-left));
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+body.mode-dibuix .contenidor-principal {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.45rem max(0.5rem, env(safe-area-inset-right)) calc(var(--alcada-footer) + 0.45rem) max(0.5rem, env(safe-area-inset-left));
+  min-height: 0;
+  overflow: hidden;
+}
+
+.contenidor-principal > #contenidor-simulador {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
 }
 
 .peu-app {
@@ -176,8 +219,8 @@ button:active {
   color: var(--color-text);
   border: 1px solid var(--color-vora);
   border-radius: var(--radi-mitja);
-  padding: 0.38rem 0.75rem;
-  font-size: 0.82rem;
+  padding: 0.36rem 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
 }
