@@ -13,6 +13,12 @@ export const DENOMINADORS_DISPONIBLES = [
   { id: "diferent", nom: "Diferent" }
 ];
 
+export const XIFRES_DISPONIBLES = [
+  { id: "1", nom: "1 xifra" },
+  { id: "2", nom: "2 xifres" },
+  { id: "3", nom: "3 xifres" }
+];
+
 export const LECTOESCRIPTURA_OPCIONS = [
   { id: "nombres", nom: "Nombres" },
   { id: "lletres", nom: "Lletres" }
@@ -76,9 +82,9 @@ export const CATALEG_EDUCATIU = {
         id: "matematiques",
         nom: "Matemàtiques",
         exercicis: [
-          { id: "concepte-udc", nom: "Concepte UDC (Unitats, Desenes i Centenes)", demoTipus: null },
-          { id: "factors-primers", nom: "Descomposició en factors primers", demoTipus: null },
-          { id: "mcm-mcd", nom: "Mínim Comú Múltiple (m.c.m.) i Màxim Comú Divisor (M.C.D.)", demoTipus: null },
+          { id: "concepte-udc", nom: "Concepte UDC (Unitats, Desenes i Centenes)", demoTipus: "concepte-udc" },
+          { id: "factors-primers", nom: "Descomposició en factors primers", demoTipus: "factors-primers" },
+          { id: "mcm-mcd", nom: "Mínim Comú Múltiple (m.c.m.) i Màxim Comú Divisor (M.C.D.)", demoTipus: "mcm-mcd" },
           { id: "operacions-nombres", nom: "Operacions amb nombres", demoTipus: null, teOperacions: true },
           { id: "operacions-fraccions", nom: "Operacions amb fraccions", demoTipus: null, teOperacions: true, teDenominadorEnSumaResta: true }
         ]
@@ -95,16 +101,71 @@ export const CATALEG_EDUCATIU = {
         id: "llengua",
         nom: "Llengua Catalana",
         exercicis: [
-          { id: "analisi-sintactica", nom: "Anàlisi sintàctica (Arbre sintàctic descendent)", demoTipus: null }
+          {
+            id: "analisi-sintactica",
+            nom: "Anàlisi sintàctica (Arbre sintàctic descendent)",
+            demoTipus: null,
+            demoBase: "eso-analisi-sintactica",
+            opcio: {
+              etiqueta: "4. Nivell",
+              placeholder: "-- Selecciona el nivell --",
+              opcions: [
+                { id: "facil", nom: "Fàcil" },
+                { id: "dificil", nom: "Difícil" }
+              ]
+            }
+          }
         ]
       },
       matematiques: {
         id: "matematiques",
         nom: "Matemàtiques",
         exercicis: [
-          { id: "equacions-1r-2n", nom: "Equacions de 1r i 2n grau", demoTipus: null },
-          { id: "operacions-polinomis", nom: "Operacions amb polinomis", demoTipus: null },
-          { id: "sistemes-equacions", nom: "Sistemes d'equacions lineals (2 incògnites)", demoTipus: null }
+          {
+            id: "equacions-1r-2n",
+            nom: "Equacions de 1r i 2n grau",
+            demoTipus: null,
+            demoBase: "eso-equacions",
+            opcio: {
+              etiqueta: "4. Grau",
+              placeholder: "-- Selecciona el grau --",
+              opcions: [
+                { id: "1r", nom: "1r" },
+                { id: "2n", nom: "2n" }
+              ]
+            }
+          },
+          {
+            id: "operacions-polinomis",
+            nom: "Operacions amb polinomis",
+            demoTipus: null,
+            demoBase: "eso-polinomis",
+            opcio: {
+              etiqueta: "4. Operacions",
+              placeholder: "-- Selecciona l'operació --",
+              opcions: [
+                { id: "sumes", nom: "Sumes" },
+                { id: "restes", nom: "Restes" },
+                { id: "multiplicacions", nom: "Multiplicacions" },
+                { id: "divisions", nom: "Divisions" }
+              ]
+            }
+          },
+          {
+            id: "sistemes-equacions",
+            nom: "Sistemes d'equacions lineals (2 incògnites)",
+            demoTipus: null,
+            demoBase: "eso-sistemes",
+            opcio: {
+              etiqueta: "4. Mètodes",
+              placeholder: "-- Selecciona el mètode --",
+              opcions: [
+                { id: "substitucio", nom: "Substitució" },
+                { id: "igualacio", nom: "Igualació" },
+                { id: "reduccio", nom: "Reducció" }
+              ]
+            }
+          }
         ]
       }
     }
@@ -119,8 +180,36 @@ export const CATALEG_EDUCATIU = {
         id: "matematiques",
         nom: "Matemàtiques",
         exercicis: [
-          { id: "derivades", nom: "Derivades pas a pas", demoTipus: null },
-          { id: "integrals", nom: "Integrals pas a pas", demoTipus: null }
+          {
+            id: "derivades",
+            nom: "Derivades pas a pas",
+            demoTipus: null,
+            demoBase: "batx-derivades",
+            opcio: {
+              etiqueta: "4. Nivell",
+              placeholder: "-- Selecciona el nivell --",
+              opcions: [
+                { id: "facil", nom: "Fàcil" },
+                { id: "intermig", nom: "Intermig" },
+                { id: "dificil", nom: "Difícil" }
+              ]
+            }
+          },
+          {
+            id: "integrals",
+            nom: "Integrals pas a pas",
+            demoTipus: null,
+            demoBase: "batx-integrals",
+            opcio: {
+              etiqueta: "4. Nivell",
+              placeholder: "-- Selecciona el nivell --",
+              opcions: [
+                { id: "facil", nom: "Fàcil" },
+                { id: "intermig", nom: "Intermig" },
+                { id: "dificil", nom: "Difícil" }
+              ]
+            }
+          }
         ]
       }
     }

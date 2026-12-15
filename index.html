@@ -11,6 +11,12 @@
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/navegacio.css" />
   <link rel="stylesheet" href="css/activitats.css" />
+  <link rel="stylesheet" href="css/analisi_sintactica.css" />
+  <link rel="stylesheet" href="css/equacions.css" />
+  <link rel="stylesheet" href="css/polinomis.css" />
+  <link rel="stylesheet" href="css/sistemes.css" />
+  <link rel="stylesheet" href="css/derivades.css" />
+  <link rel="stylesheet" href="css/integrals.css" />
 </head>
 <body data-perfil-pantalla="escriptori" data-orientacio="horitzontal">
   <header class="capcalera-app" role="banner">
@@ -96,6 +102,21 @@
             <option value="">-- Selecciona el denominador --</option>
           </select>
         </div>
+
+        <!-- Matemàtiques Primària (Multiplicacions i Divisions): Nombre de xifres -->
+        <div class="camp-selector ocult" id="contenidor-xifres">
+          <label for="select-xifres">5. Nombre de xifres</label>
+          <select id="select-xifres" disabled>
+            <option value="">-- Selecciona el nombre de xifres --</option>
+          </select>
+        </div>
+        <!-- ESO: 4. Nivell / Grau / Operacions / Mètodes segons l'exercici -->
+        <div class="camp-selector ocult" id="contenidor-opcio">
+          <label for="select-opcio" id="label-opcio">4. Opció</label>
+          <select id="select-opcio" disabled>
+            <option value="">-- Selecciona --</option>
+          </select>
+        </div>
       </nav>
 
       <div class="accions-capcalera">
@@ -105,6 +126,12 @@
         <div id="eines-diacritics-capcalera" class="eines-diacritics-capcalera ocult"></div>
         <div id="eines-diftongs-capcalera" class="eines-diftongs-capcalera ocult"></div>
         <div id="eines-duc-capcalera" class="eines-duc-capcalera ocult"></div>
+        <div id="eines-concepte-udc-capcalera" class="eines-concepte-udc-capcalera ocult"></div>
+        <div id="eines-factors-primers-capcalera" class="eines-factors-primers-capcalera ocult"></div>
+        <div id="eines-mcm-mcd-capcalera" class="eines-mcm-mcd-capcalera ocult"></div>
+        <div id="eines-sumes-portades-capcalera" class="eines-sumes-portades-capcalera ocult"></div>
+        <div id="eines-restes-portades-capcalera" class="eines-restes-portades-capcalera ocult"></div>
+        <div id="eines-operacions-xifres-capcalera" class="eines-operacions-xifres-capcalera ocult"></div>
         <div class="accions-globals-capcalera">
           <button type="button" id="btn-pantalla-completa" class="btn-secundari" title="Activar o sortir de pantalla completa (F11)">
             Pantalla completa
@@ -122,7 +149,7 @@
   </main>
 
   <footer class="peu-app">
-    <span>iaDaina v0.1.0-Alpha.1 · Eva Valverde Galcerán</span>
+    <span>iaDaina v1.1.0-Alpha.1 · Eva Valverde Galcerán</span>
     <span id="info-pantalla">Optimitzat per a pissarres digitals, tauletes, Chromebooks i ordinadors</span>
   </footer>
 

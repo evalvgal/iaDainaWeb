@@ -87,7 +87,8 @@ body.mode-dibuix .contenidor-capcalera {
   --padding-dret-sel: 1.55rem;
 }
 
-.barra-desplegables.amb-operacions.amb-denominador {
+.barra-desplegables.amb-operacions.amb-denominador,
+.barra-desplegables.amb-operacions.amb-xifres {
   --mida-label-sel: 0.58rem;
   --mida-text-sel: 0.72rem;
   --alcada-sel: 31px;
@@ -169,7 +170,8 @@ body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions {
   --padding-dret-sel: 1rem;
 }
 
-body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions.amb-denominador {
+body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions.amb-denominador,
+.barra-desplegables.amb-operacions.amb-xifres {
   --mida-label-sel: 0.45rem;
   --mida-text-sel: 0.56rem;
   --alcada-sel: 25px;
@@ -200,7 +202,7 @@ body[data-perfil-pantalla="mobil"] .barra-desplegables.amb-operacions.amb-denomi
   scrollbar-width: thin;
 }
 
-.accions-capcalera:not(.amb-eines-dibuix):not(.amb-eines-accentuacio):not(.amb-eines-diacritics):not(.amb-eines-diftongs):not(.amb-eines-duc) {
+.accions-capcalera:not(.amb-eines-dibuix):not(.amb-eines-accentuacio):not(.amb-eines-diacritics):not(.amb-eines-diftongs):not(.amb-eines-duc):not(.amb-eines-concepte-udc):not(.amb-eines-factors-primers):not(.amb-eines-mcm-mcd):not(.amb-eines-sumes-portades) {
   -webkit-box-pack: end;
   -webkit-justify-content: flex-end;
   justify-content: flex-end;
@@ -502,5 +504,190 @@ body.mode-duc .contenidor-capcalera {
 }
 
 .eines-duc-capcalera.ocult {
+  display: none;
+}
+
+body.mode-concepte-udc .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.accions-capcalera.amb-eines-concepte-udc {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.accions-capcalera.amb-eines-concepte-udc .eines-concepte-udc-capcalera {
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+.eines-concepte-udc-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.eines-concepte-udc-capcalera.ocult {
+  display: none;
+}
+
+body.mode-factors-primers .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.accions-capcalera.amb-eines-factors-primers {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.accions-capcalera.amb-eines-factors-primers .eines-factors-primers-capcalera {
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+.eines-factors-primers-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.eines-factors-primers-capcalera.ocult {
+  display: none;
+}
+
+body.mode-mcm-mcd .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.accions-capcalera.amb-eines-mcm-mcd {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.accions-capcalera.amb-eines-mcm-mcd .eines-mcm-mcd-capcalera {
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+.eines-mcm-mcd-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.eines-mcm-mcd-capcalera.ocult {
+  display: none;
+}
+
+body.mode-sumes-portades .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.accions-capcalera.amb-eines-sumes-portades {
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.accions-capcalera.amb-eines-sumes-portades .eines-sumes-portades-capcalera {
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  margin-right: auto;
+}
+
+.eines-sumes-portades-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: start;
+  -webkit-justify-content: flex-start;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.eines-sumes-portades-capcalera.ocult {
+  display: none;
+}
+
+body.mode-operacions-xifres .contenidor-capcalera {
+  max-width: 100%;
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.eines-operacions-xifres-capcalera {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.eines-operacions-xifres-capcalera.ocult {
   display: none;
 }

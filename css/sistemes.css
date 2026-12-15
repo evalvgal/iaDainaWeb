@@ -1,0 +1,151 @@
+.sis-columna {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(0.4rem, 1.2vh, 0.8rem);
+}
+
+.sis-sistema {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: clamp(0.3rem, 1vh, 0.6rem);
+  border-bottom: 2px solid #c3cfdc;
+}
+
+.sis-clau {
+  font-size: clamp(2.4rem, 8vh, 4rem);
+  line-height: 1;
+  color: #247bb3;
+  font-weight: 300;
+}
+
+.sis-equacions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: clamp(1.05rem, 2.8vh, 1.5rem);
+  font-weight: 800;
+  color: #212f3d;
+  white-space: nowrap;
+}
+
+.sis-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-left: 0.8rem;
+  min-width: 0;
+}
+
+.sis-metode {
+  font-size: clamp(0.95rem, 2.3vh, 1.3rem);
+  font-weight: 800;
+  color: #247bb3;
+}
+
+.sis-nivell {
+  font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+  font-weight: 700;
+  color: #64748b;
+}
+
+.sis-pissarra {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.25rem, 0.8vh, 0.5rem);
+  padding: clamp(0.4rem, 1vh, 0.8rem);
+  background: #f8fafc;
+  border: 2px solid #c3cfdc;
+  border-radius: 12px;
+  min-height: 0;
+}
+
+.sis-pissarra-titol {
+  font-size: clamp(0.65rem, 1.4vh, 0.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #247bb3;
+}
+
+.sis-pas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: clamp(0.2rem, 0.6vh, 0.4rem) 0.7rem;
+  background: #fff;
+  border: 1px solid #c3cfdc;
+  border-radius: 8px;
+  min-height: clamp(1.9rem, 5.6vh, 3rem);
+}
+
+.sis-pas-actiu {
+  background: #e8f4fd;
+  border: 2px solid #247bb3;
+}
+
+.sis-pas-final {
+  background: #e8f5e9;
+  border: 2px solid #43a047;
+}
+
+.sis-text {
+  font-size: clamp(0.85rem, 2.2vh, 1.2rem);
+  font-weight: 700;
+  color: #212f3d;
+  white-space: pre-wrap;
+}
+
+.sis-verd {
+  color: #43a047;
+}
+
+.sis-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(0.8rem, 2vh, 1.1rem);
+  font-weight: 700;
+  color: #212f3d;
+  line-height: 1.15;
+}
+
+.sis-frac-num {
+  padding: 0 0.3rem 0.1rem;
+  border-bottom: 2px solid #212f3d;
+  align-self: stretch;
+  text-align: center;
+}
+
+.sis-frac-den {
+  padding: 0.1rem 0.3rem 0;
+}
+
+.sis-comencem,
+.sis-titol-pas {
+  font-size: clamp(1rem, 2.3vh, 1.4rem);
+  font-weight: 800;
+  color: #247bb3;
+}
+
+.sis-nota {
+  padding: 0.5rem 0.8rem;
+  background: #fef3e2;
+  border: 1px solid #e67e22;
+  border-radius: 10px;
+  font-size: clamp(0.8rem, 1.7vh, 1rem);
+  font-weight: 700;
+  color: #212f3d;
+}
+
+.sis-final {
+  padding: 0.7rem 0.8rem;
+  background: #e8f5e9;
+  border: 2px solid #43a047;
+  border-radius: 10px;
+  text-align: center;
+  font-size: clamp(1rem, 2.4vh, 1.4rem);
+  font-weight: 800;
+  color: #43a047;
+}

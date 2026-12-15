@@ -2,6 +2,7 @@ import {
   CATALEG_EDUCATIU,
   OPERACIONS_DISPONIBLES,
   DENOMINADORS_DISPONIBLES,
+  XIFRES_DISPONIBLES,
   LECTOESCRIPTURA_OPCIONS,
   LECTOESCRIPTURA_CAIXA,
   NOMBRES_0_A_9,
@@ -10,6 +11,8 @@ import {
   ACCENTUACIO_MODES
 } from "./catalegEducatiu.js";
 import { NORMES_ACCENTUACIO } from "./accentuacio.js";
+
+const OPERACIONS_AMB_XIFRES = ["multiplicacions", "divisions"];
 
 const NORMES_OPCIONS = NORMES_ACCENTUACIO.map((norma, idx) => ({
   id: String(idx),
@@ -44,6 +47,11 @@ export class GestorNavegacio {
     this.selectOperacio = document.getElementById("select-operacio");
     this.contenidorDenominador = document.getElementById("contenidor-denominador");
     this.selectDenominador = document.getElementById("select-denominador");
+    this.contenidorXifres = document.getElementById("contenidor-xifres");
+    this.selectXifres = document.getElementById("select-xifres");
+    this.contenidorOpcio = document.getElementById("contenidor-opcio");
+    this.labelOpcio = document.getElementById("label-opcio");
+    this.selectOpcio = document.getElementById("select-opcio");
 
     this.estat = {
       etapaId: "",
@@ -55,7 +63,9 @@ export class GestorNavegacio {
       accModeId: "",
       accNormaId: "",
       operacioId: "",
-      denominadorId: ""
+      denominadorId: "",
+      xifresId: "",
+      opcioId: ""
     };
 
     this.vincularEsdeveniments();
@@ -101,9 +111,19 @@ export class GestorNavegacio {
     this.selectDenominador.addEventListener("change", () => {
       this.seleccionarDenominador(this.selectDenominador.value);
     });
+
+    this.selectXifres.addEventListener("change", () => {
+      this.seleccionarXifres(this.selectXifres.value);
+    });
+
+    this.selectOpcio.addEventListener("change", () => {
+      this.seleccionarOpcio(this.selectOpcio.value);
+    });
   }
 
   amagarTotsElsSubdesplegables() {
+    this.amagarDesplegableOpcio();
+    this.amagarDesplegableXifres();
     this.amagarDesplegableLectoescriptura();
     this.amagarDesplegableAccentuacio();
     this.amagarDesplegableOperacions();
@@ -121,7 +141,9 @@ export class GestorNavegacio {
       accModeId: "",
       accNormaId: "",
       operacioId: "",
-      denominadorId: ""
+      denominadorId: "",
+      xifresId: "",
+      opcioId: ""
     };
     this.selectEtapa.value = etapaId;
     this.amagarTotsElsSubdesplegables();
@@ -175,6 +197,8 @@ export class GestorNavegacio {
     this.estat.accNormaId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
+    this.estat.xifresId = "";
+    this.estat.opcioId = "";
     this.selectMateria.value = materiaId;
     this.amagarTotsElsSubdesplegables();
 
@@ -206,6 +230,8 @@ export class GestorNavegacio {
     this.estat.accNormaId = "";
     this.estat.operacioId = "";
     this.estat.denominadorId = "";
+    this.estat.xifresId = "";
+    this.estat.opcioId = "";
     this.selectExercici.value = exerciciId;
     this.amagarTotsElsSubdesplegables();
 
@@ -217,6 +243,8 @@ export class GestorNavegacio {
       this.mostrarDesplegableAccentuacio();
     } else if (exercici && exercici.teOperacions) {
       this.mostrarDesplegableOperacions();
+    } else if (exercici && exercici.opcio) {
+      this.mostrarDesplegableOpcio(exercici.opcio);
     }
 
     this.notificarCanvi();
@@ -351,6 +379,8 @@ export class GestorNavegacio {
   seleccionarOperacio(operacioId) {
     this.estat.operacioId = operacioId;
     this.estat.denominadorId = "";
+    this.estat.xifresId = "";
+    this.estat.opcioId = "";
     this.selectOperacio.value = operacioId;
 
     const { exercici, operacio } = this.obtenirContextActual();
@@ -364,7 +394,63 @@ export class GestorNavegacio {
       this.amagarDesplegableDenominador();
     }
 
+    const aplicaXifres =
+      Boolean(exercici && exercici.id === "operacions-nombres") &&
+      Boolean(operacio && OPERACIONS_AMB_XIFRES.includes(operacio.id));
+
+    if (aplicaXifres) {
+      this.mostrarDesplegableXifres();
+    } else {
+      this.amagarDesplegableXifres();
+    }
+
     this.notificarCanvi();
+  }
+
+  seleccionarOpcio(opcioId) {
+    this.estat.opcioId = opcioId;
+    this.selectOpcio.value = opcioId;
+    this.notificarCanvi();
+  }
+
+  mostrarDesplegableOpcio(opcio) {
+    this.contenidorOpcio.classList.remove("ocult");
+    this.barraDesplegables.classList.add("amb-opcio");
+    this.labelOpcio.textContent = opcio.etiqueta;
+    this.omplirSelect(this.selectOpcio, opcio.opcions, opcio.placeholder);
+    this.selectOpcio.disabled = false;
+  }
+
+  amagarDesplegableOpcio() {
+    this.contenidorOpcio.classList.add("ocult");
+    this.barraDesplegables.classList.remove("amb-opcio");
+    this.buidarSelect(this.selectOpcio, "-- Selecciona --");
+    this.selectOpcio.disabled = true;
+  }
+
+  seleccionarXifres(xifresId) {
+    this.estat.xifresId = xifresId;
+    this.selectXifres.value = xifresId;
+    this.notificarCanvi();
+  }
+
+  mostrarDesplegableXifres() {
+    this.contenidorXifres.classList.remove("ocult");
+    this.barraDesplegables.classList.add("amb-xifres");
+    this.omplirSelect(
+      this.selectXifres,
+      XIFRES_DISPONIBLES,
+      "-- Selecciona el nombre de xifres --"
+    );
+    this.selectXifres.disabled = false;
+  }
+
+  amagarDesplegableXifres() {
+    this.contenidorXifres.classList.add("ocult");
+    this.barraDesplegables.classList.remove("amb-xifres");
+    this.barraDesplegables.classList.remove("amb-opcio");
+    this.buidarSelect(this.selectXifres, "-- Selecciona el nombre de xifres --");
+    this.selectXifres.disabled = true;
   }
 
   seleccionarDenominador(denominadorId) {
@@ -451,6 +537,8 @@ export class GestorNavegacio {
     this.barraDesplegables.classList.remove("sense-materia");
     this.barraDesplegables.classList.remove("amb-operacions");
     this.barraDesplegables.classList.remove("amb-denominador");
+    this.barraDesplegables.classList.remove("amb-xifres");
+    this.barraDesplegables.classList.remove("amb-opcio");
     this.barraDesplegables.classList.remove("amb-lectoescriptura");
     this.barraDesplegables.classList.remove("amb-accentuacio");
     this.barraDesplegables.classList.remove("amb-subnivells");
@@ -493,8 +581,12 @@ export class GestorNavegacio {
       accModeId,
       accNormaId,
       operacioId,
-      denominadorId
+      denominadorId,
+      xifresId,
+      opcioId
     } = this.estat;
+
+    let opcio = null;
 
     const etapa = etapaId ? CATALEG_EDUCATIU[etapaId] : null;
     const materia = etapa && etapa.teMateries && materiaId ? etapa.materies[materiaId] : null;
@@ -543,6 +635,28 @@ export class GestorNavegacio {
         ? OPERACIONS_DISPONIBLES.find((op) => op.id === operacioId) || null
         : null;
 
+    if (exercici && exercici.id === "operacions-nombres") {
+      const demoPerOperacio = {
+        sumes: "sumes-portades",
+        restes: "restes-portades",
+        multiplicacions: xifresId ? "multiplicacions-portades" : null,
+        divisions: xifresId ? "divisions-pas-a-pas" : null
+      };
+      exercici = {
+        ...exercici,
+        demoTipus: operacio ? (demoPerOperacio[operacio.id] || null) : null
+      };
+    }
+
+    const xifres =
+      exercici &&
+      exercici.id === "operacions-nombres" &&
+      operacio &&
+      OPERACIONS_AMB_XIFRES.includes(operacio.id) &&
+      xifresId
+        ? Number(xifresId)
+        : null;
+
     const aplicaDenominador =
       Boolean(exercici && exercici.teDenominadorEnSumaResta) &&
       Boolean(operacio && (operacio.id === "sumes" || operacio.id === "restes"));
@@ -551,6 +665,27 @@ export class GestorNavegacio {
       aplicaDenominador && denominadorId
         ? DENOMINADORS_DISPONIBLES.find((den) => den.id === denominadorId) || null
         : null;
+
+    if (exercici && exercici.opcio) {
+      const opcioTriada = opcioId
+        ? exercici.opcio.opcions.find((o) => o.id === opcioId) || null
+        : null;
+      exercici = { ...exercici, demoTipus: opcioTriada ? exercici.demoBase : null };
+      opcio = opcioTriada;
+    }
+
+    if (exercici && exercici.id === "operacions-fraccions") {
+      const demoFraccions = {
+        sumes: denominador ? "fraccions-suma" : null,
+        restes: denominador ? "fraccions-resta" : null,
+        multiplicacions: "fraccions-multiplicacio",
+        divisions: "fraccions-divisio"
+      };
+      exercici = {
+        ...exercici,
+        demoTipus: operacio ? (demoFraccions[operacio.id] || null) : null
+      };
+    }
 
     return {
       etapa,
@@ -562,7 +697,9 @@ export class GestorNavegacio {
       accMode,
       accNorma,
       operacio,
-      denominador
+      denominador,
+      xifres,
+      opcio
     };
   }
 

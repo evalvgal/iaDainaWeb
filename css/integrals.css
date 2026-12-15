@@ -1,0 +1,140 @@
+.int-columna {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(0.4rem, 1.2vh, 0.8rem);
+}
+
+.int-titol {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.int-nivell {
+  font-size: clamp(0.75rem, 1.6vh, 0.95rem);
+  font-weight: 800;
+  color: #64748b;
+}
+
+.int-pissarra {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.4rem, 1.4vh, 0.9rem);
+  padding: clamp(0.5rem, 1.4vh, 1rem);
+  background: #f8fafc;
+  border: 2px solid #c3cfdc;
+  border-radius: 12px;
+  min-height: 0;
+}
+
+.int-pissarra-titol {
+  font-size: clamp(0.65rem, 1.4vh, 0.8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #247bb3;
+}
+
+.int-linia {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35em 0.5em;
+  font-size: clamp(0.95rem, 2.4vh, 1.3rem);
+  font-weight: 700;
+  color: #212f3d;
+  min-height: clamp(1.8rem, 5vh, 2.8rem);
+}
+
+.int-linia-blau {
+  color: #247bb3;
+}
+
+.int-linia-verd {
+  color: #43a047;
+}
+
+.int-destacat {
+  font-size: clamp(1.15rem, 3vh, 1.7rem);
+  font-weight: 800;
+}
+
+.int-t {
+  white-space: pre;
+}
+
+.int-verd {
+  color: #43a047;
+}
+
+.int-sup {
+  font-size: 0.65em;
+  line-height: 0;
+  position: relative;
+  top: -0.2em;
+  margin-left: 1px;
+}
+
+.int-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 0.9em;
+  line-height: 1.15;
+}
+
+.int-frac-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 0.3rem 0.1rem;
+  border-bottom: 2px solid currentColor;
+  align-self: stretch;
+  justify-content: center;
+  white-space: pre;
+}
+
+.int-frac-den {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.1rem 0.3rem 0;
+  white-space: pre;
+}
+
+.int-titol-pas {
+  font-size: clamp(1rem, 2.3vh, 1.4rem);
+  font-weight: 800;
+  color: #247bb3;
+}
+
+.int-nota {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  background: #fef3e2;
+  border: 1px solid #e67e22;
+  border-radius: 10px;
+  font-size: clamp(0.8rem, 1.7vh, 1rem);
+  font-weight: 700;
+  color: #212f3d;
+}
+
+.int-final {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  background: #e8f5e9;
+  border: 2px solid #43a047;
+  border-radius: 10px;
+  font-size: clamp(1rem, 2.4vh, 1.4rem);
+  font-weight: 800;
+  color: #43a047;
+}

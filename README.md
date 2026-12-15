@@ -18,7 +18,13 @@ Autora: **Eva Valverde Galcerán**
 
   4. **Operacions** *(condicional)*: apareix quan l'exercici seleccionat és **Operacions amb nombres** o **Operacions amb fraccions**, amb les opcions **Sumes**, **Restes**, **Multiplicacions** i **Divisions**.
 
+  4. **Nivell / Grau / Operacions / Mètodes** *(condicional, ESO i Batxillerat)*: **Nivell** (Fàcil i Difícil) a l'Anàlisi sintàctica; **Grau** (1r i 2n) a les Equacions; **Operacions** (Sumes, Restes, Multiplicacions i Divisions) als Polinomis; **Mètodes** (Substitució, Igualació i Reducció) als Sistemes; **Nivell** (Fàcil, Intermig i Difícil) a Derivades i Integrals.
+
   5. **Denominador** *(condicional)*: apareix en **Operacions amb fraccions** quan l'operació és **Sumes** o **Restes**, amb les opcions **Igual** i **Diferent**.
+
+  5. **Nombre de xifres** *(condicional)*: apareix en **Operacions amb nombres** quan l'operació és **Multiplicacions** o **Divisions**, amb les opcions **1 xifra**, **2 xifres** i **3 xifres**.
+
+* **Activitats pas a pas amb dreceres de teclat:** les activitats de nombres, fraccions, ESO i Batxillerat es mostren en un sol requadre (operació a l'esquerra, explicació a la dreta). **Intro** o **Espai** avança al pas següent i **N** genera un exercici nou.
 
 * **Seleccionables en una sola línia i escalat progressiu:** els desplegables romanen en una fila horitzontal i redueixen mides a mesura que n'apareixen més.
 
@@ -32,28 +38,53 @@ Autora: **Eva Valverde Galcerán**
 
 ```text
 iaDainaWeb/
-├── index.html              # Estructura semàntica, favicon (🎓), capçalera de controls i peu fix
+├── index.html                   # Estructura semàntica, favicon (🎓), capçalera de controls i peu fix
 ├── css/
-│   ├── base.css            # Variables CSS, escalat fluid per perfil de pantalla, botons i footer fix
-│   ├── navegacio.css       # Barra superior, desplegables en una línia i adaptació responsiva
-│   └── activitats.css      # Targetes d'etapes, fitxes d'activitat i estils dels simuladors
+│   ├── base.css                 # Variables CSS, escalat fluid per perfil de pantalla, botons i footer fix
+│   ├── navegacio.css            # Barra superior, desplegables en una línia i adaptació responsiva
+│   ├── activitats.css           # Targetes d'activitat, simuladors, operacions amb nombres i fraccions
+│   ├── analisi_sintactica.css   # Estils de l'Anàlisi sintàctica (ESO)
+│   ├── equacions.css            # Estils d'Equacions de 1r i 2n grau (ESO)
+│   ├── polinomis.css            # Estils d'Operacions amb polinomis (ESO)
+│   ├── sistemes.css             # Estils de Sistemes d'equacions lineals (ESO)
+│   ├── derivades.css            # Estils de Derivades pas a pas (Batxillerat)
+│   └── integrals.css            # Estils d'Integrals pas a pas (Batxillerat)
 └── js/
-    ├── app.js              # Punt d'entrada, detecció de resolució i control de pantalla completa
-    ├── catalegEducatiu.js  # Dades curriculars, operacions i tipus de denominador
-    ├── gestorNavegacio.js  # Estat i dependències entre els desplegables (inclòs el flux d'Infantil)
-    ├── renderitzador.js    # Renderitzat de la vista inicial, resums i fitxes d'exercici
-    └── simuladors.js       # Mòduls interactius (pissarra tàctil amb Pointer Events, DUC i diacrítics)
-
-
+    ├── app.js                   # Punt d'entrada, detecció de resolució i control de pantalla completa
+    ├── catalegEducatiu.js       # Dades curriculars, operacions, xifres, denominadors i opcions de nivell/grau/mètode
+    ├── gestorNavegacio.js       # Estat i dependències entre els desplegables (inclòs el flux d'Infantil)
+    ├── renderitzador.js         # Selecció i muntatge de l'activitat segons el context triat
+    ├── simuladors.js            # Pissarra tàctil amb Pointer Events (Infantil)
+    ├── lectoescriptura.js       # Lectoescriptura (Infantil)
+    ├── lectoescriptura_2.js     # Suport de lectoescriptura
+    ├── accentuacio.js           # Accentuació de paraules (Primària)
+    ├── diacritics.js            # Accents diacrítics (Primària)
+    ├── diftongs_hiats.js        # Diftongs i hiats (Primària)
+    ├── duc.js                   # Regla del DUC (Primària)
+    ├── concepteUDC.js           # Concepte UDC (Primària)
+    ├── factors_primers.js       # Descomposició en factors primers (Primària)
+    ├── mcm_mcd.js               # m.c.m. i M.C.D. (Primària)
+    ├── sumes_portades.js        # Sumes amb portades (Primària)
+    ├── restes_portades.js       # Restes amb portades (Primària)
+    ├── multiplicacions.js       # Multiplicacions amb portades, 1-3 xifres (Primària)
+    ├── divisions.js             # Divisions pas a pas amb prova, 1-3 xifres (Primària)
+    ├── fraccions.js             # Suma, resta, multiplicació i divisió de fraccions (Primària)
+    ├── operacions_comu.js       # Utilitats compartides: botons de capçalera, dreceres de teclat, graella vertical
+    ├── eso_analisi_sintactica.js # Anàlisi sintàctica, nivells Fàcil i Difícil (ESO)
+    ├── eso_equacions.js         # Equacions de 1r i 2n grau (ESO)
+    ├── eso_polinomis.js         # Sumes, restes, multiplicacions i divisions de polinomis (ESO)
+    ├── eso_sistemes.js          # Sistemes pels mètodes de substitució, igualació i reducció (ESO)
+    ├── batx_derivades.js        # Derivades pas a pas, tres nivells (Batxillerat)
+    └── batx_integrals.js        # Integrals pas a pas, tres nivells (Batxillerat)
 ```
 
 ### 🧩 Separació per responsabilitats
 
 * **Estructura (`index.html`):** defineix l'esquelet del document, els contenidors dels selectors, l'àrea principal (`#zona-principal`) i el `<footer>`.
 
-* **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`) i el contingut de les activitats i simulacions (`activitats.css`).
+* **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`), el contingut de les activitats comunes (`activitats.css`) i un full d'estils propi per a cada activitat d'ESO i Batxillerat.
 
-* **Funcionalitat (`js/`):** aïlla les dades (`catalegEducatiu.js`), la lògica dels desplegables (`gestorNavegacio.js`), la generació d'HTML dinàmic (`renderitzador.js`), els simuladors interactius (`simuladors.js`) i la coordinació general (`app.js`).
+* **Funcionalitat (`js/`):** aïlla les dades (`catalegEducatiu.js`), la lògica dels desplegables (`gestorNavegacio.js`), el muntatge de l'activitat triada (`renderitzador.js`), un mòdul per activitat (model de càlcul i vista) i les utilitats compartides (`operacions_comu.js`), amb la coordinació general a `app.js`.
 
 ## 💻 Execució en local
 

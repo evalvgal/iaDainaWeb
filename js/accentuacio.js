@@ -264,28 +264,11 @@ export function muntarAccentuacio(context, contenidor) {
       `;
 
       if (contenidorEines) {
-        contenidorEines.innerHTML = `
-          <div class="controls-acc-capcalera">
-            <button type="button" id="btn-norma-ant" class="btn-acc-nav">&lt; Anterior</button>
-            <span class="indicador-norma-accent">${model.normaIndex + 1} / ${NORMES_ACCENTUACIO.length}</span>
-            <button type="button" id="btn-norma-seg" class="btn-acc-nav">Següent &gt;</button>
-          </div>
-        `;
-
-        const btnAnt = contenidorEines.querySelector("#btn-norma-ant");
-        const btnSeg = contenidorEines.querySelector("#btn-norma-seg");
-        if (btnAnt) {
-          btnAnt.addEventListener("click", () => {
-            model.anteriorNorma();
-            renderitzarVista();
-          });
-        }
-        if (btnSeg) {
-          btnSeg.addEventListener("click", () => {
-            model.seguentNorma();
-            renderitzarVista();
-          });
-        }
+        contenidorEines.innerHTML = "";
+        contenidorEines.classList.add("ocult");
+      }
+      if (accionsCapcalera) {
+        accionsCapcalera.classList.remove("amb-eines-accentuacio");
       }
     } else {
       const paraulaObj = model.paraulaActual;
@@ -327,7 +310,11 @@ export function muntarAccentuacio(context, contenidor) {
         </div>
       `;
 
+      if (accionsCapcalera) {
+        accionsCapcalera.classList.add("amb-eines-accentuacio");
+      }
       if (contenidorEines) {
+        contenidorEines.classList.remove("ocult");
         contenidorEines.innerHTML = `
           <div class="controls-acc-capcalera">
             <button type="button" id="btn-joc-accio" class="btn-acc-accio-joc">
@@ -347,22 +334,7 @@ export function muntarAccentuacio(context, contenidor) {
     }
   };
 
-  const gestionarTeclat = (e) => {
-    if (!document.body.contains(zonaContingut)) {
-      document.removeEventListener("keydown", gestionarTeclat);
-      return;
-    }
-    if (model.modeActual === "normes") {
-      if (e.key === "ArrowLeft") {
-        model.anteriorNorma();
-        renderitzarVista();
-      } else if (e.key === "ArrowRight") {
-        model.seguentNorma();
-        renderitzarVista();
-      }
-    }
-  };
-  document.addEventListener("keydown", gestionarTeclat);
+
 
   renderitzarVista();
 }
