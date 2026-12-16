@@ -339,10 +339,13 @@ function blocsHtml(blocs) {
     .join("");
 }
 
+let sistemaActual = null;
+
 export function muntarSistemes(context, contenidor) {
   const metode =
     context && context.opcio && NOMS_METODE[context.opcio.id] ? context.opcio.id : "substitucio";
-  let sistema = generarSistema();
+  let sistema = sistemaActual || generarSistema();
+  sistemaActual = sistema;
   let passos = obtenirPassosMetode(sistema, metode);
   let pasActual = 0;
 
@@ -430,6 +433,7 @@ export function muntarSistemes(context, contenidor) {
 
   const ferNou = () => {
     sistema = generarSistema(sistema.id);
+    sistemaActual = sistema;
     passos = obtenirPassosMetode(sistema, metode);
     pasActual = 0;
     renderitzar();
