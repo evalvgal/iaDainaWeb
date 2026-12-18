@@ -13,7 +13,7 @@ import {
   vincularTeclat,
   graellaVertical,
   confetiHtml
-} from "./operacions_comu.js";
+} from "../operacions_comu.js";
 
 export { netejarEinesOperacionsXifresCapcalera as netejarEinesMultiplicacionsCapcalera };
 

@@ -8,7 +8,7 @@ import {
   muntarEinesCapcalera,
   vincularTeclat,
   confetiHtml
-} from "./operacions_comu.js";
+} from "../operacions_comu.js";
 
 const triar = (llista) => llista[nombreAleatori(0, llista.length - 1)];
 

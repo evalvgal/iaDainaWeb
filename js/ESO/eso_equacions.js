@@ -1,4 +1,4 @@
-import { escapeHtml, nombreAleatori, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "./operacions_comu.js";
+import { escapeHtml, nombreAleatori, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../operacions_comu.js";
 
 function triar(llista) {
   return llista[nombreAleatori(0, llista.length - 1)];

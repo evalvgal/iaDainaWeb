@@ -54,28 +54,33 @@ iaDainaWeb/
     ├── catalegEducatiu.js       # Dades curriculars, operacions, xifres, denominadors i opcions de nivell/grau/mètode
     ├── gestorNavegacio.js       # Estat i dependències entre els desplegables (inclòs el flux d'Infantil)
     ├── renderitzador.js         # Selecció i muntatge de l'activitat segons el context triat
-    ├── simuladors.js            # Pissarra tàctil amb Pointer Events (Infantil)
-    ├── lectoescriptura.js       # Lectoescriptura (Infantil)
-    ├── lectoescriptura_2.js     # Suport de lectoescriptura
-    ├── accentuacio.js           # Accentuació de paraules (Primària)
-    ├── diacritics.js            # Accents diacrítics (Primària)
-    ├── diftongs_hiats.js        # Diftongs i hiats (Primària)
-    ├── duc.js                   # Regla del DUC (Primària)
-    ├── concepteUDC.js           # Concepte UDC (Primària)
-    ├── factors_primers.js       # Descomposició en factors primers (Primària)
-    ├── mcm_mcd.js               # m.c.m. i M.C.D. (Primària)
-    ├── sumes_portades.js        # Sumes amb portades (Primària)
-    ├── restes_portades.js       # Restes amb portades (Primària)
-    ├── multiplicacions.js       # Multiplicacions amb portades, 1-3 xifres (Primària)
-    ├── divisions.js             # Divisions pas a pas amb prova, 1-3 xifres (Primària)
-    ├── fraccions.js             # Suma, resta, multiplicació i divisió de fraccions (Primària)
+    ├── activitats.js            # Punt únic d'importació dels mòduls d'activitats (barrel per etapa)
     ├── operacions_comu.js       # Utilitats compartides: botons de capçalera, dreceres de teclat, graella vertical
-    ├── eso_analisi_sintactica.js # Anàlisi sintàctica, nivells Fàcil i Difícil (ESO)
-    ├── eso_equacions.js         # Equacions de 1r i 2n grau (ESO)
-    ├── eso_polinomis.js         # Sumes, restes, multiplicacions i divisions de polinomis (ESO)
-    ├── eso_sistemes.js          # Sistemes pels mètodes de substitució, igualació i reducció (ESO)
-    ├── batx_derivades.js        # Derivades pas a pas, tres nivells (Batxillerat)
-    └── batx_integrals.js        # Integrals pas a pas, tres nivells (Batxillerat)
+    ├── Infantil/                # Activitats d'Infantil (I3-I5)
+    │   ├── simuladors.js        # Pissarra tàctil amb Pointer Events
+    │   ├── lectoescriptura.js   # Lectoescriptura
+    │   └── lectoescriptura_2.js # Suport de lectoescriptura
+    ├── Primaria/                # Activitats de Primària
+    │   ├── accentuacio.js       # Accentuació de paraules
+    │   ├── diacritics.js        # Accents diacrítics
+    │   ├── diftongs_hiats.js    # Diftongs i hiats
+    │   ├── duc.js               # Regla del DUC
+    │   ├── concepteUDC.js       # Concepte UDC
+    │   ├── factors_primers.js   # Descomposició en factors primers
+    │   ├── mcm_mcd.js           # m.c.m. i M.C.D.
+    │   ├── sumes_portades.js    # Sumes amb portades
+    │   ├── restes_portades.js   # Restes amb portades
+    │   ├── multiplicacions.js   # Multiplicacions amb portades, 1-3 xifres
+    │   ├── divisions.js         # Divisions pas a pas amb prova, 1-3 xifres
+    │   └── fraccions.js         # Suma, resta, multiplicació i divisió de fraccions
+    ├── ESO/                     # Activitats d'ESO
+    │   ├── eso_analisi_sintactica.js # Anàlisi sintàctica, nivells Fàcil i Difícil
+    │   ├── eso_equacions.js     # Equacions de 1r i 2n grau
+    │   ├── eso_polinomis.js     # Sumes, restes, multiplicacions i divisions de polinomis
+    │   └── eso_sistemes.js      # Sistemes pels mètodes de substitució, igualació i reducció
+    └── Batxillerat/             # Activitats de Batxillerat
+        ├── batx_derivades.js    # Derivades pas a pas, tres nivells
+        └── batx_integrals.js    # Integrals pas a pas, tres nivells
 ```
 
 ### 🧩 Separació per responsabilitats
@@ -84,7 +89,7 @@ iaDainaWeb/
 
 * **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`), el contingut de les activitats comunes (`activitats.css`) i un full d'estils propi per a cada activitat d'ESO i Batxillerat.
 
-* **Funcionalitat (`js/`):** aïlla les dades (`catalegEducatiu.js`), la lògica dels desplegables (`gestorNavegacio.js`), el muntatge de l'activitat triada (`renderitzador.js`), un mòdul per activitat (model de càlcul i vista) i les utilitats compartides (`operacions_comu.js`), amb la coordinació general a `app.js`.
+* **Funcionalitat (`js/`):** aïlla les dades (`catalegEducatiu.js`), la lògica dels desplegables (`gestorNavegacio.js`), el muntatge de l'activitat triada (`renderitzador.js`), un mòdul per activitat (model de càlcul i vista) i les utilitats compartides (`operacions_comu.js`), amb la coordinació general a `app.js` i el punt únic d'importació de les activitats a `activitats.js`. Els mòduls d'activitats s'organitzen en subcarpetes per etapa educativa (`Infantil/`, `Primaria/`, `ESO/` i `Batxillerat/`).
 
 ## 💻 Execució en local
 

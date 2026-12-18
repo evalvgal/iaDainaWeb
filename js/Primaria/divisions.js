@@ -14,7 +14,7 @@ import {
   vincularTeclat,
   graellaVertical,
   confetiHtml
-} from "./operacions_comu.js";
+} from "../operacions_comu.js";
 import { construirPassosMultiplicacio } from "./multiplicacions.js";
 
 export { netejarEinesOperacionsXifresCapcalera as netejarEinesDivisionsCapcalera };

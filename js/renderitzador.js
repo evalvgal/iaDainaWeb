@@ -1,23 +1,25 @@
-import { muntarSimulador, netejarEinesDibuixCapcalera } from "./simuladors.js";
-import { muntarLectoescriptura, netejarEinesLectoescripturaCapcalera } from "./lectoescriptura.js";
-import { muntarAccentuacio, netejarEinesAccentuacioCapcalera } from "./accentuacio.js";
-import { muntarDiacritics, netejarEinesDiacriticsCapcalera } from "./diacritics.js";
-import { muntarDiftongsHiat, netejarEinesDiftongsCapcalera } from "./diftongs_hiats.js";
-import { muntarDUC, netejarEinesDUCCapcalera } from "./duc.js";
-import { muntarConcepteUDC, netejarEinesConcepteUDCCapcalera } from "./concepteUDC.js";
-import { muntarFactorsPrimers, netejarEinesFactorsPrimersCapcalera } from "./factors_primers.js";
-import { muntarMcmMcd, netejarEinesMcmMcdCapcalera } from "./mcm_mcd.js";
-import { muntarSumesPortades, netejarEinesSumesPortadesCapcalera } from "./sumes_portades.js";
-import { muntarRestesPortades, netejarEinesRestesPortadesCapcalera } from "./restes_portades.js";
-import { muntarMultiplicacions, netejarEinesMultiplicacionsCapcalera } from "./multiplicacions.js";
-import { muntarDivisions } from "./divisions.js";
-import { muntarFraccions } from "./fraccions.js";
-import { muntarAnalisiSintactica } from "./eso_analisi_sintactica.js";
-import { muntarEquacions } from "./eso_equacions.js";
-import { muntarPolinomis } from "./eso_polinomis.js";
-import { muntarSistemes } from "./eso_sistemes.js";
-import { muntarDerivades } from "./batx_derivades.js";
-import { muntarIntegrals } from "./batx_integrals.js";
+import {
+  muntarSimulador, netejarEinesDibuixCapcalera,
+  muntarLectoescriptura, netejarEinesLectoescripturaCapcalera,
+  muntarAccentuacio, netejarEinesAccentuacioCapcalera,
+  muntarDiacritics, netejarEinesDiacriticsCapcalera,
+  muntarDiftongsHiat, netejarEinesDiftongsCapcalera,
+  muntarDUC, netejarEinesDUCCapcalera,
+  muntarConcepteUDC, netejarEinesConcepteUDCCapcalera,
+  muntarFactorsPrimers, netejarEinesFactorsPrimersCapcalera,
+  muntarMcmMcd, netejarEinesMcmMcdCapcalera,
+  muntarSumesPortades, netejarEinesSumesPortadesCapcalera,
+  muntarRestesPortades, netejarEinesRestesPortadesCapcalera,
+  muntarMultiplicacions, netejarEinesMultiplicacionsCapcalera,
+  muntarDivisions,
+  muntarFraccions,
+  muntarAnalisiSintactica,
+  muntarEquacions,
+  muntarPolinomis,
+  muntarSistemes,
+  muntarDerivades,
+  muntarIntegrals
+} from "./activitats.js";
 
 export class RenderitzadorVistes {
   constructor(contenidorPrincipal, { onAccedirEtapa }) {

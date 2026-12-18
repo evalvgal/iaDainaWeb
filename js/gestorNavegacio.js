@@ -10,7 +10,7 @@ import {
   LLETRES_A_Z_MINUSCULES,
   ACCENTUACIO_MODES
 } from "./catalegEducatiu.js";
-import { NORMES_ACCENTUACIO } from "./accentuacio.js";
+import { NORMES_ACCENTUACIO } from "./activitats.js";
 
 const OPERACIONS_AMB_XIFRES = ["multiplicacions", "divisions"];
 

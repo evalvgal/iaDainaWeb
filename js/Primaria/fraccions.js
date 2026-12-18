@@ -10,7 +10,7 @@ import {
   muntarEinesCapcalera,
   vincularTeclat,
   confetiHtml
-} from "./operacions_comu.js";
+} from "../operacions_comu.js";
 
 export { netejarEinesOperacionsXifresCapcalera as netejarEinesFraccionsCapcalera };
 
