@@ -46,24 +46,28 @@ iaDainaWeb/
 ├── css/
 │   ├── base.css                 # Variables CSS, escalat fluid per perfil de pantalla, botons i footer fix
 │   ├── navegacio.css            # Barra superior, desplegables en una línia i adaptació responsiva
-│   ├── activitats.css           # Eines i fitxes d'Infantil (dibuix animat i lectoescriptura)
-│   ├── accentuacio.css          # Accentuació de paraules (Primària)
-│   ├── diacritics.css           # Accents diacrítics (Primària)
-│   ├── diftongs_hiats.css       # Diftongs i hiats (Primària)
-│   ├── duc.css                  # Regla del DUC (Primària)
-│   ├── concepte_udc.css         # Concepte UDC (Primària)
-│   ├── factors_primers.css      # Descomposició en factors primers (Primària)
-│   ├── mcm_mcd.css              # m.c.m. i M.C.D. (Primària)
-│   ├── sumes_portades.css       # Sumes amb portades (Primària)
 │   ├── eines_comunes.css        # Botons «Següent pas / Nou exercici» i confeti compartits
-│   ├── restes_portades.css      # Restes amb portades (Primària)
-│   ├── operacions_nombres_fraccions.css # Multiplicacions, divisions i fraccions (graella d'operacions)
-│   ├── analisi_sintactica.css   # Anàlisi sintàctica (ESO)
-│   ├── equacions.css            # Equacions de 1r i 2n grau (ESO)
-│   ├── polinomis.css            # Operacions amb polinomis (ESO)
-│   ├── sistemes.css             # Sistemes d'equacions lineals (ESO)
-│   ├── derivades.css            # Derivades pas a pas (Batxillerat)
-│   └── integrals.css            # Integrals pas a pas (Batxillerat)
+│   ├── Infantil/                # Estils d'Infantil
+│   │   └── activitats.css       # Eines i fitxes d'Infantil (dibuix animat i lectoescriptura)
+│   ├── Primaria/                # Estils de Primària
+│   │   ├── accentuacio.css      # Accentuació de paraules
+│   │   ├── diacritics.css       # Accents diacrítics
+│   │   ├── diftongs_hiats.css   # Diftongs i hiats
+│   │   ├── duc.css              # Regla del DUC
+│   │   ├── concepte_udc.css     # Concepte UDC
+│   │   ├── factors_primers.css  # Descomposició en factors primers
+│   │   ├── mcm_mcd.css          # m.c.m. i M.C.D.
+│   │   ├── sumes_portades.css   # Sumes amb portades
+│   │   ├── restes_portades.css  # Restes amb portades
+│   │   └── operacions_nombres_fraccions.css # Multiplicacions, divisions i fraccions (graella d'operacions)
+│   ├── ESO/                     # Estils d'ESO
+│   │   ├── analisi_sintactica.css # Anàlisi sintàctica
+│   │   ├── equacions.css        # Equacions de 1r i 2n grau
+│   │   ├── polinomis.css        # Operacions amb polinomis
+│   │   └── sistemes.css         # Sistemes d'equacions lineals
+│   └── Batxillerat/             # Estils de Batxillerat
+│       ├── derivades.css        # Derivades pas a pas
+│       └── integrals.css        # Integrals pas a pas
 └── js/
     ├── versio.js                # ÚNIC lloc on es defineix la versió (VERSIO) i l'autoria del peu de pàgina
     ├── app.js                   # Punt d'entrada, versió al peu, detecció de resolució i pantalla completa
@@ -103,7 +107,7 @@ iaDainaWeb/
 
 * **Estructura (`index.html`):** defineix l'esquelet del document, els contenidors dels selectors, l'àrea principal (`#zona-principal`) i el `<footer>`. El text de la versió del peu s'omple des de JavaScript.
 
-* **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`) i un full d'estils propi per a cada activitat. Els botons de capçalera i el confeti que comparteixen diverses activitats són a `eines_comunes.css`. L'ordre dels `<link>` de l'`index.html` és el de la cascada original; convé no alterar-lo.
+* **Presentació (`css/`):** organitzat per etapes. A l'arrel de la carpeta hi ha els estils globals: el `footer` i l'escalat (`base.css`), la barra de selecció superior (`navegacio.css`) i les eines compartides entre activitats (`eines_comunes.css`). Cada etapa té la seva subcarpeta (`Infantil/`, `Primaria/`, `ESO/` i `Batxillerat/`) amb un full d'estils propi per a cada activitat, mirant l'organització de `js/`. L'ordre dels `<link>` de l'`index.html` és el de la cascada original; convé no alterar-lo.
 
 * **Funcionalitat (`js/`):**
   * **Dades:** `catalegEducatiu.js` (etapes, matèries, exercicis, opcions i la funció que decideix quina activitat toca).
