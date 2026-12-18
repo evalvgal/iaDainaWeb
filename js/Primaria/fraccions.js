@@ -260,8 +260,8 @@ function construirAritmetica(tipus, a, b, c, d) {
       const intro = tipus === "resta" ? `Per restar ${a}/${b} - ${c}/${d} (on ${c}/${d} < ${a}/${b}), calculem` : "Calculem";
       push(
         "mcm_descomposicio",
-        `1. Càlcul de l'm.c.m.(${b}, ${d}): descomposició en factors primers`,
-        `${intro} l'm.c.m.(${b}, ${d}) (pas ${i + 1} de ${n}): ${parts.length ? parts.join(". ") + "." : `Descomposem ${b} i ${d}.`}`,
+        `1. Càlcul del m.c.m.(${b}, ${d}): descomposició en factors primers`,
+        `${intro} el m.c.m.(${b}, ${d}) (pas ${i + 1} de ${n}): ${parts.length ? parts.join(". ") + "." : `Descomposem ${b} i ${d}.`}`,
         {
           mcmComplet: false,
           descB: etapesB[Math.min(i, etapesB.length - 1)],
@@ -560,7 +560,7 @@ export function muntarFraccions(context, contenidor) {
     const text = pas
       ? pas.explicacio
       : `Prem "Següent pas" per veure gràficament com es fa la ${TITOLS[tipus].toLowerCase()}${
-          tipus === "suma" || tipus === "resta" ? (mateixDen ? "" : ", la descomposició en ratlla vertical per trobar l'm.c.m.") : ""
+          tipus === "suma" || tipus === "resta" ? (mateixDen ? "" : ", la descomposició en ratlla vertical per trobar el m.c.m.") : ""
         } i la reducció de la fracció amb l'M.C.D.`;
     const final = completat ? ` Resultat final reduït: ${exercici.numReduit}/${exercici.denReduit}` : "";
     const esquema = construirEsquema(exercici, pas || estatInicial(exercici));

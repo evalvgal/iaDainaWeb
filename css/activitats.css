@@ -41,6 +41,20 @@
   box-shadow: 0 0 0 2px rgba(30, 30, 30, 0.22);
 }
 
+.icona-eina {
+  font-size: clamp(1.15rem, 0.35vw + 1.05rem, 1.45rem);
+  line-height: 1;
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+}
+
 .btn-undo-redo {
   background-color: #3498db;
 }
@@ -56,10 +70,22 @@
 }
 
 .btn-netejar {
-  background-color: #95a5a6;
+  background-color: #a97c50;
 }
 .btn-netejar:hover:not(:disabled) {
-  background-color: #7f8c8d;
+  background-color: #8f6540;
+}
+
+.btn-llapis {
+  background-color: #23232d;
+}
+.btn-llapis:hover:not(:disabled) {
+  -webkit-filter: brightness(0.88);
+  filter: brightness(0.88);
+}
+
+.paleta-colors.ocult {
+  display: none !important;
 }
 
 .btn-animar {
@@ -80,6 +106,15 @@
   background-color: #1e8c4b;
 }
 
+.eines-dibuix-capcalera {
+  position: relative;
+}
+
+/* La paleta desplegable surt per sota de la capçalera: cal anul·lar el retall */
+.accions-capcalera.amb-eines-dibuix {
+  overflow: visible;
+}
+
 .paleta-colors {
   display: -webkit-box;
   display: -webkit-flex;
@@ -94,6 +129,16 @@
   -webkit-align-items: center;
   align-items: center;
   gap: clamp(0.24rem, 0.35vw, 0.38rem);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: clamp(4.4rem, 9vw, 5.6rem);
+  z-index: 40;
+  background-color: #f4f6fb;
+  border: 2px solid #282d41;
+  border-radius: 10px;
+  padding: 0.4rem 0.5rem;
+  -webkit-box-shadow: 0 6px 16px rgba(20, 24, 40, 0.28);
+  box-shadow: 0 6px 16px rgba(20, 24, 40, 0.28);
 }
 
 .btn-color {

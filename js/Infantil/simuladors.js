@@ -353,15 +353,16 @@ export function muntarSimulador(tipus, contenidor) {
     contenidorEines.classList.remove("ocult");
     contenidorEines.innerHTML = `
       <div class="grup-eines-dibuix">
-        <button type="button" id="btn-desfer" class="btn-eina btn-undo-redo" disabled>Desfer</button>
-        <button type="button" id="btn-refer" class="btn-eina btn-undo-redo" disabled>Refer</button>
-        <button type="button" id="btn-goma" class="btn-eina btn-goma">Goma</button>
-        <button type="button" id="btn-netejar" class="btn-eina btn-netejar">Netejar</button>
-        <button type="button" id="btn-animar" class="btn-eina btn-animar" disabled>Animar dibuix</button>
-        <button type="button" id="btn-personatge" class="btn-eina btn-personatge" disabled>A-Z / 0-9 / Figures</button>
+        <button type="button" id="btn-desfer" class="btn-eina btn-undo-redo" title="Desfer" aria-label="Desfer" disabled><span class="icona-eina" aria-hidden="true">↩️</span></button>
+        <button type="button" id="btn-refer" class="btn-eina btn-undo-redo" title="Refer" aria-label="Refer" disabled><span class="icona-eina" aria-hidden="true">↪️</span></button>
+        <button type="button" id="btn-llapis" class="btn-eina btn-llapis" title="Colors del llapis" aria-label="Colors del llapis" aria-expanded="false"><span class="icona-eina" aria-hidden="true">✏️</span></button>
+        <button type="button" id="btn-goma" class="btn-eina btn-goma" title="Goma" aria-label="Goma"><span class="icona-eina" aria-hidden="true">🧽</span></button>
+        <button type="button" id="btn-netejar" class="btn-eina btn-netejar" title="Netejar" aria-label="Netejar"><span class="icona-eina" aria-hidden="true">🧹</span></button>
+        <button type="button" id="btn-animar" class="btn-eina btn-animar" title="Animar dibuix" aria-label="Animar dibuix" disabled><span class="icona-eina" aria-hidden="true">✨</span></button>
+        <button type="button" id="btn-personatge" class="btn-eina btn-personatge" title="A-Z / 0-9 / Figures" aria-label="A-Z / 0-9 / Figures" disabled><span class="icona-eina" aria-hidden="true">🚶</span></button>
       </div>
 
-      <div class="paleta-colors" role="group" aria-label="Colors del llapis">
+      <div class="paleta-colors ocult" role="group" aria-label="Colors del llapis">
         ${COLORS_PALETA.map((c, idx) => `
           <button
             type="button"
@@ -392,6 +393,8 @@ export function muntarSimulador(tipus, contenidor) {
   const btnNetejar = arrelEines.querySelector("#btn-netejar");
   const btnAnimar = arrelEines.querySelector("#btn-animar");
   const btnPersonatge = arrelEines.querySelector("#btn-personatge");
+  const btnLlapis = arrelEines.querySelector("#btn-llapis");
+  const paletaColors = arrelEines.querySelector(".paleta-colors");
   const botonsColor = Array.from(arrelEines.querySelectorAll(".btn-color"));
 
   let ampleCss = 0;
@@ -410,10 +413,23 @@ export function muntarSimulador(tipus, contenidor) {
     btnAnimar.disabled = model.tracos.length === 0;
     btnPersonatge.disabled = model.tracos.length === 0;
 
-    btnAnimar.textContent = model.animant ? "Aturar" : "Animar dibuix";
+    const iconaAnimar = btnAnimar.querySelector(".icona-eina");
+    if (iconaAnimar) {
+      iconaAnimar.textContent = model.animant ? "⏹️" : "✨";
+    }
+    btnAnimar.title = model.animant ? "Aturar" : "Animar dibuix";
+    btnAnimar.setAttribute("aria-label", model.animant ? "Aturar" : "Animar dibuix");
     btnAnimar.classList.toggle("aturar", model.animant);
 
     btnGoma.classList.toggle("seleccionat", model.einaActiva === "GOMA" && !model.animant);
+
+    const colorActiu = COLORS_PALETA[colorIdxActiu] || COLORS_PALETA[0];
+    if (btnLlapis) {
+      btnLlapis.style.backgroundColor = colorActiu.css;
+      const etiquetaLlapis = `Colors del llapis (${colorActiu.nom})`;
+      btnLlapis.title = etiquetaLlapis;
+      btnLlapis.setAttribute("aria-label", etiquetaLlapis);
+    }
     btnAnimar.classList.toggle(
       "seleccionat",
       model.animant && !["lletra", "figura"].includes(model.tipusAnimacioDetectat)
@@ -547,13 +563,27 @@ export function muntarSimulador(tipus, contenidor) {
     });
   }
 
+  const desplegarPaleta = (oberta) => {
+    if (!btnLlapis || !paletaColors) return;
+    paletaColors.classList.toggle("ocult", !oberta);
+    btnLlapis.classList.toggle("seleccionat", oberta);
+    btnLlapis.setAttribute("aria-expanded", String(oberta));
+  };
+
   botonsColor.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
       colorIdxActiu = idx;
       model.seleccionarLlapis(COLORS_PALETA[idx].rgb);
+      desplegarPaleta(false);
       sincronitzarEstatUI();
     });
   });
+
+  if (btnLlapis && paletaColors) {
+    btnLlapis.addEventListener("click", () => {
+      desplegarPaleta(paletaColors.classList.contains("ocult"));
+    });
+  }
 
   const gestionarTeclat = (e) => {
     if (!document.body.contains(canvas)) return;

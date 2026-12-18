@@ -2,7 +2,7 @@
 
 Recurs educatiu web interactiu estructurat per **estructura** (`index.html`, `css/`, `js/`) i **funcionalitat** (catàleg curricular, navegació en cascada, renderitzat de vistes i simuladors).
 
-Versió actual: **`v0.1.0-Alpha.1`**
+Versió actual: **`v1.1.0-Alpha.4`**
 
 Autora: **Eva Valverde Galcerán**
 
