@@ -39,19 +39,6 @@ export class ConcepteUDCModel {
   }
 }
 
-export function netejarEinesConcepteUDCCapcalera() {
-  document.body.classList.remove("mode-concepte-udc");
-  const contenidorCapcalera = document.getElementById("eines-concepte-udc-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-concepte-udc");
-  }
-}
-
 function renderitzarBlocsCentenesHtml(quantitat) {
   let html = "";
   for (let c = 0; c < quantitat; c += 1) {

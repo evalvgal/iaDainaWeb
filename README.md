@@ -2,7 +2,9 @@
 
 Recurs educatiu web interactiu estructurat per **estructura** (`index.html`, `css/`, `js/`) i **funcionalitat** (catàleg curricular, navegació en cascada, renderitzat de vistes i simuladors).
 
-Versió actual: **`v1.1.0-Alpha.4`**
+[![Versió](https://img.shields.io/github/v/release/evalvgal/iaDainaWeb?include_prereleases&label=versi%C3%B3)](https://github.com/evalvgal/iaDainaWeb/releases)
+
+La versió de l'aplicació es defineix **només** a [`js/versio.js`](js/versio.js) (vegeu «Com canviar la versió» més avall); el peu de pàgina l'agafa d'allà automàticament. L'insígnia de dalt es genera sola a partir de l'última *release* de GitHub.
 
 Autora: **Eva Valverde Galcerán**
 
@@ -18,11 +20,11 @@ Autora: **Eva Valverde Galcerán**
 
   4. **Operacions** *(condicional)*: apareix quan l'exercici seleccionat és **Operacions amb nombres** o **Operacions amb fraccions**, amb les opcions **Sumes**, **Restes**, **Multiplicacions** i **Divisions**.
 
-  4. **Nivell / Grau / Operacions / Mètodes** *(condicional, ESO i Batxillerat)*: **Nivell** (Fàcil i Difícil) a l'Anàlisi sintàctica; **Grau** (1r i 2n) a les Equacions; **Operacions** (Sumes, Restes, Multiplicacions i Divisions) als Polinomis; **Mètodes** (Substitució, Igualació i Reducció) als Sistemes; **Nivell** (Fàcil, Intermig i Difícil) a Derivades i Integrals.
+  5. **Nivell / Grau / Operacions / Mètodes** *(condicional, ESO i Batxillerat)*: **Nivell** (Fàcil i Difícil) a l'Anàlisi sintàctica; **Grau** (1r i 2n) a les Equacions; **Operacions** (Sumes, Restes, Multiplicacions i Divisions) als Polinomis; **Mètodes** (Substitució, Igualació i Reducció) als Sistemes; **Nivell** (Fàcil, Intermig i Difícil) a Derivades i Integrals.
 
-  5. **Denominador** *(condicional)*: apareix en **Operacions amb fraccions** quan l'operació és **Sumes** o **Restes**, amb les opcions **Igual** i **Diferent**.
+  6. **Denominador** *(condicional)*: apareix en **Operacions amb fraccions** quan l'operació és **Sumes** o **Restes**, amb les opcions **Igual** i **Diferent**.
 
-  5. **Nombre de xifres** *(condicional)*: apareix en **Operacions amb nombres** quan l'operació és **Multiplicacions** o **Divisions**, amb les opcions **1 xifra**, **2 xifres** i **3 xifres**.
+  7. **Nombre de xifres** *(condicional)*: apareix en **Operacions amb nombres** quan l'operació és **Multiplicacions** o **Divisions**, amb les opcions **1 xifra**, **2 xifres** i **3 xifres**.
 
 * **Activitats pas a pas amb dreceres de teclat:** les activitats de nombres, fraccions, ESO i Batxillerat es mostren en un sol requadre (operació a l'esquerra, explicació a la dreta). **Intro** o **Espai** avança al pas següent i **N** genera un exercici nou.
 
@@ -39,29 +41,43 @@ Autora: **Eva Valverde Galcerán**
 ```text
 iaDainaWeb/
 ├── index.html                   # Estructura semàntica, favicon (🎓), capçalera de controls i peu fix
+├── .gitattributes               # Finals de línia LF a tot el projecte
+├── .github/workflows/build.yml  # Genera la release (ZIP + resum de canvis) en pujar una etiqueta v*
 ├── css/
 │   ├── base.css                 # Variables CSS, escalat fluid per perfil de pantalla, botons i footer fix
 │   ├── navegacio.css            # Barra superior, desplegables en una línia i adaptació responsiva
-│   ├── activitats.css           # Targetes d'activitat, simuladors, operacions amb nombres i fraccions
-│   ├── analisi_sintactica.css   # Estils de l'Anàlisi sintàctica (ESO)
-│   ├── equacions.css            # Estils d'Equacions de 1r i 2n grau (ESO)
-│   ├── polinomis.css            # Estils d'Operacions amb polinomis (ESO)
-│   ├── sistemes.css             # Estils de Sistemes d'equacions lineals (ESO)
-│   ├── derivades.css            # Estils de Derivades pas a pas (Batxillerat)
-│   └── integrals.css            # Estils d'Integrals pas a pas (Batxillerat)
+│   ├── activitats.css           # Eines i fitxes d'Infantil (dibuix animat i lectoescriptura)
+│   ├── accentuacio.css          # Accentuació de paraules (Primària)
+│   ├── diacritics.css           # Accents diacrítics (Primària)
+│   ├── diftongs_hiats.css       # Diftongs i hiats (Primària)
+│   ├── duc.css                  # Regla del DUC (Primària)
+│   ├── concepte_udc.css         # Concepte UDC (Primària)
+│   ├── factors_primers.css      # Descomposició en factors primers (Primària)
+│   ├── mcm_mcd.css              # m.c.m. i M.C.D. (Primària)
+│   ├── sumes_portades.css       # Sumes amb portades (Primària)
+│   ├── eines_comunes.css        # Botons «Següent pas / Nou exercici» i confeti compartits
+│   ├── restes_portades.css      # Restes amb portades (Primària)
+│   ├── operacions_nombres_fraccions.css # Multiplicacions, divisions i fraccions (graella d'operacions)
+│   ├── analisi_sintactica.css   # Anàlisi sintàctica (ESO)
+│   ├── equacions.css            # Equacions de 1r i 2n grau (ESO)
+│   ├── polinomis.css            # Operacions amb polinomis (ESO)
+│   ├── sistemes.css             # Sistemes d'equacions lineals (ESO)
+│   ├── derivades.css            # Derivades pas a pas (Batxillerat)
+│   └── integrals.css            # Integrals pas a pas (Batxillerat)
 └── js/
-    ├── app.js                   # Punt d'entrada, detecció de resolució i control de pantalla completa
-    ├── catalegEducatiu.js       # Dades curriculars, operacions, xifres, denominadors i opcions de nivell/grau/mètode
+    ├── versio.js                # ÚNIC lloc on es defineix la versió (VERSIO) i l'autoria del peu de pàgina
+    ├── app.js                   # Punt d'entrada, versió al peu, detecció de resolució i pantalla completa
+    ├── catalegEducatiu.js       # Dades curriculars i resolució de quina activitat toca (`resoldreDemoTipus`)
     ├── gestorNavegacio.js       # Estat i dependències entre els desplegables (inclòs el flux d'Infantil)
-    ├── renderitzador.js         # Selecció i muntatge de l'activitat segons el context triat
+    ├── renderitzador.js         # Registre `demoTipus → activitat` i muntatge de l'activitat triada
     ├── activitats.js            # Punt únic d'importació dels mòduls d'activitats (barrel per etapa)
-    ├── operacions_comu.js       # Utilitats compartides: botons de capçalera, dreceres de teclat, graella vertical
+    ├── utilitats_activitats.js  # Utilitats compartides: neteja de capçalera, botons, teclat, graella, confeti
     ├── Infantil/                # Activitats d'Infantil (I3-I5)
     │   ├── simuladors.js        # Pissarra tàctil amb Pointer Events
-    │   ├── lectoescriptura.js   # Lectoescriptura
-    │   └── lectoescriptura_2.js # Suport de lectoescriptura
+    │   └── lectoescriptura.js   # Lectoescriptura
     ├── Primaria/                # Activitats de Primària
     │   ├── accentuacio.js       # Accentuació de paraules
+    │   ├── accentuacio_dades.js # Normes d'accentuació (dades compartides amb el selector de normes)
     │   ├── diacritics.js        # Accents diacrítics
     │   ├── diftongs_hiats.js    # Diftongs i hiats
     │   ├── duc.js               # Regla del DUC
@@ -85,11 +101,16 @@ iaDainaWeb/
 
 ### 🧩 Separació per responsabilitats
 
-* **Estructura (`index.html`):** defineix l'esquelet del document, els contenidors dels selectors, l'àrea principal (`#zona-principal`) i el `<footer>`.
+* **Estructura (`index.html`):** defineix l'esquelet del document, els contenidors dels selectors, l'àrea principal (`#zona-principal`) i el `<footer>`. El text de la versió del peu s'omple des de JavaScript.
 
-* **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`), el contingut de les activitats comunes (`activitats.css`) i un full d'estils propi per a cada activitat d'ESO i Batxillerat.
+* **Presentació (`css/`):** separa els estils globals i el `footer` (`base.css`), la barra de selecció superior (`navegacio.css`) i un full d'estils propi per a cada activitat. Els botons de capçalera i el confeti que comparteixen diverses activitats són a `eines_comunes.css`. L'ordre dels `<link>` de l'`index.html` és el de la cascada original; convé no alterar-lo.
 
-* **Funcionalitat (`js/`):** aïlla les dades (`catalegEducatiu.js`), la lògica dels desplegables (`gestorNavegacio.js`), el muntatge de l'activitat triada (`renderitzador.js`), un mòdul per activitat (model de càlcul i vista) i les utilitats compartides (`operacions_comu.js`), amb la coordinació general a `app.js` i el punt únic d'importació de les activitats a `activitats.js`. Els mòduls d'activitats s'organitzen en subcarpetes per etapa educativa (`Infantil/`, `Primaria/`, `ESO/` i `Batxillerat/`).
+* **Funcionalitat (`js/`):**
+  * **Dades:** `catalegEducatiu.js` (etapes, matèries, exercicis, opcions i la funció que decideix quina activitat toca).
+  * **Navegació:** `gestorNavegacio.js` només gestiona els desplegables i construeix el *context* de la selecció; no coneix les activitats.
+  * **Muntatge:** `renderitzador.js` té un registre únic `demoTipus → funció de muntatge` i, abans de muntar res, crida la neteja genèrica de la capçalera (`netejarEinesCapcalera`), de manera que les activitats no necessiten cap funció de neteja pròpia.
+  * **Activitats:** un mòdul per activitat (model de càlcul i vista), organitzats per etapa (`Infantil/`, `Primaria/`, `ESO/` i `Batxillerat/`), amb les utilitats compartides a `utilitats_activitats.js`.
+  * **Coordinació:** `app.js` (inici, peu de pàgina, pantalla completa) i `activitats.js` (punt únic d'importació).
 
 ## 💻 Execució en local
 
@@ -97,8 +118,6 @@ Com que s'utilitzen mòduls ES6 (`<script type="module" src="js/app.js">`), conv
 
 ```text
 python -m http.server 8000
-
-
 ```
 
 Després obre `http://localhost:8000` al navegador.
@@ -118,3 +137,19 @@ Després obre `http://localhost:8000` al navegador.
 6. Fes clic a **Save**.
 
 7. Espera uns minuts mentre GitHub genera el desplegament i recarrega la pàgina de **Pages** per veure l'enllaç públic on quedarà publicada la web.
+
+## 🏷️ Com canviar la versió
+
+1. Edita **només** la constant `VERSIO` de [`js/versio.js`](js/versio.js) (per exemple, `"v1.1.0-Alpha.5"`). El peu de pàgina de l'`index.html` es completa sol.
+2. Fes el *commit* i crea l'etiqueta de Git amb **el mateix text**: `git tag v1.1.0-Alpha.5 && git push origin v1.1.0-Alpha.5`.
+3. El workflow `build.yml` genera la *release* i et **avisa** (sense bloquejar-la) si l'etiqueta no coincideix amb `VERSIO`. Les etiquetes que contenen `Alpha` o `Beta` es publiquen com a *pre-release*.
+
+La insígnia de versió del principi d'aquest README es calcula sola a partir de l'última *release*; no cal tocar-la.
+
+## ➕ Com afegir una activitat nova
+
+1. Crea el mòdul a la subcarpeta de l'etapa (p. ex. `js/Primaria/la_meva_activitat.js`) amb una funció `muntarX(context, contenidor)`. Si necessita eines a la capçalera, fes servir `muntarEinesCapcalera()` de `utilitats_activitats.js`.
+2. Exporta'l a `js/activitats.js`.
+3. Afegeix l'exercici a `js/catalegEducatiu.js` amb el seu `demoTipus` (o `demoBase` + `opcio` si té desplegable d'opcions).
+4. Registra el `demoTipus` al mapa `MUNTADORS` de `js/renderitzador.js`.
+5. Afegeix un full d'estils a `css/` i enllaça'l a l'`index.html`.

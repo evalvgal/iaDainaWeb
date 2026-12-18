@@ -122,19 +122,6 @@ export class DUCModel {
   }
 }
 
-export function netejarEinesDUCCapcalera() {
-  document.body.classList.remove("mode-duc");
-  const contenidorCapcalera = document.getElementById("eines-duc-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-duc");
-  }
-}
-
 function renderitzarPartsTextHtml(parts) {
   return parts
     .map((p) => {

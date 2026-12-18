@@ -8,7 +8,7 @@ import {
   muntarEinesCapcalera,
   vincularTeclat,
   confetiHtml
-} from "../operacions_comu.js";
+} from "../utilitats_activitats.js";
 
 const SUPERINDEX = { 2: "²", 3: "³", 4: "⁴", 5: "⁵" };
 const SUP_A_DIGIT = { "²": "2", "³": "3", "⁴": "4", "⁵": "5" };

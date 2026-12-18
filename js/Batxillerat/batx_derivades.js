@@ -2,7 +2,7 @@
  * Derivades pas a pas — model i vista adaptats de diccionariDerivades.py,
  * derivades.py i grafics_derivades.py.
  */
-import { escapeHtml, nombreAleatori, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../operacions_comu.js";
+import { escapeHtml, nombreAleatori, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../utilitats_activitats.js";
 
 const NIVELLS = ["facil", "intermig", "dificil"];
 

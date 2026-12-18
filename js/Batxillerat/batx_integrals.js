@@ -1,4 +1,4 @@
-import { escapeHtml, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../operacions_comu.js";
+import { escapeHtml, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../utilitats_activitats.js";
 
 const triar = (llista) => llista[Math.floor(Math.random() * llista.length)];
 

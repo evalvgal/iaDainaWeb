@@ -8,14 +8,11 @@ import {
   xifresDretaAEsquerra,
   enter,
   nombreAleatori,
-  netejarEinesOperacionsXifresCapcalera,
   muntarEinesCapcalera,
   vincularTeclat,
   graellaVertical,
   confetiHtml
-} from "../operacions_comu.js";
-
-export { netejarEinesOperacionsXifresCapcalera as netejarEinesMultiplicacionsCapcalera };
+} from "../utilitats_activitats.js";
 
 const NOMS_MULTIPLICADOR = ["unitats", "desenes", "centenes"];
 

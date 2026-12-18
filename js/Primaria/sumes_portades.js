@@ -1,3 +1,5 @@
+import { escapeHtml } from "../utilitats_activitats.js";
+
 /**
  * Suma amb Portades — Model lògic, animació de portades i vista interactiva adaptats a iaDaina-web
  * a partir de sumes_portades.py, grafics_sumes.py i versio_sumes.py.
@@ -146,19 +148,6 @@ export class SumaModel {
   }
 }
 
-export function netejarEinesSumesPortadesCapcalera() {
-  document.body.classList.remove("mode-sumes-portades");
-  const contenidorCapcalera = document.getElementById("eines-sumes-portades-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-sumes-portades");
-  }
-}
-
 function obtenirColumnaActiva(phase) {
   switch (phase) {
     case Phase.STEP_UNITS:
@@ -176,14 +165,6 @@ function obtenirColumnaActiva(phase) {
   }
 }
 
-function escapeHtml(text) {
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 export function muntarSumesPortades(_context, contenidor) {
   const model = new SumaModel();
   let animacioActiva = false;
@@ -196,9 +177,9 @@ export function muntarSumesPortades(_context, contenidor) {
   if (contenidorEines) {
     contenidorEines.classList.remove("ocult");
     contenidorEines.innerHTML = `
-      <div class="controls-sumes-capcalera">
-        <button type="button" id="btn-sumes-pas" class="btn-sumes-capcalera btn-sumes-blau">Pas seg&uuml;ent</button>
-        <button type="button" id="btn-sumes-nou" class="btn-sumes-capcalera btn-sumes-verd">Nou problema</button>
+      <div class="controls-eines-capcalera">
+        <button type="button" id="btn-sumes-pas" class="btn-eina-capcalera btn-eina-blau">Pas seg&uuml;ent</button>
+        <button type="button" id="btn-sumes-nou" class="btn-eina-capcalera btn-eina-verd">Nou problema</button>
       </div>
     `;
   }
@@ -381,12 +362,12 @@ export function muntarSumesPortades(_context, contenidor) {
       .join("");
 
     const confetiHtml = model.isFinished
-      ? `<div class="sumes-confeti-capa" aria-hidden="true">${Array.from({ length: 28 })
+      ? `<div class="confeti-capa" aria-hidden="true">${Array.from({ length: 28 })
           .map((_, idx) => {
             const left = (idx * 37) % 100;
             const delay = ((idx * 0.13) % 1.4).toFixed(2);
             const tipus = idx % 4;
-            return `<span class="sumes-confeti-peca c-${tipus}" style="left:${left}%;animation-delay:${delay}s;"></span>`;
+            return `<span class="confeti-peca c-${tipus}" style="left:${left}%;animation-delay:${delay}s;"></span>`;
           })
           .join("")}</div>`
       : "";

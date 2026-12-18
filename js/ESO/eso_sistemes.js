@@ -2,7 +2,7 @@
  * Sistemes d'equacions lineals amb 2 incògnites — model i vista adaptats de
  * diccionariSistemes.py, sistemes.py i grafics_sistemes.py.
  */
-import { escapeHtml, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../operacions_comu.js";
+import { escapeHtml, muntarEinesCapcalera, vincularTeclat, confetiHtml } from "../utilitats_activitats.js";
 
 const NOMS_METODE = {
   substitucio: "Substitució",

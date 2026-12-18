@@ -1,0 +1,86 @@
+/* Botons de capçalera «Següent pas / Nou exercici» i confeti, compartits per les activitats pas a pas */
+
+.controls-eines-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-eina-capcalera {
+  border: 2px solid #322850;
+  border-radius: 10px;
+  padding: 0.24rem 0.75rem;
+  font-size: clamp(0.68rem, 0.12vw + 0.65rem, 0.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.btn-eina-capcalera:disabled {
+  background-color: #cbd5e1;
+  border-color: #94a3b8;
+  color: #475569;
+  cursor: default;
+}
+
+.btn-eina-blau {
+  background-color: #5aa0ff;
+}
+
+.btn-eina-blau:hover:not(:disabled) {
+  background-color: #3c82e6;
+}
+
+.btn-eina-verd {
+  background-color: #64d278;
+}
+
+.btn-eina-verd:hover:not(:disabled) {
+  background-color: #46b45a;
+}
+
+.confeti-capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.confeti-peca {
+  position: absolute;
+  top: -18px;
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  opacity: 0.85;
+  animation: confetiCaiguda 2.6s linear infinite;
+}
+
+.confeti-peca.c-0 { background: #ff5050; }
+.confeti-peca.c-1 { background: #50c850; }
+.confeti-peca.c-2 { background: #5050ff; }
+.confeti-peca.c-3 { background: #ffc800; }
+
+@keyframes confetiCaiguda {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(520px) rotate(360deg);
+    opacity: 0;
+  }
+}

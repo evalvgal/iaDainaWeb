@@ -1,5 +1,6 @@
 /**
- * Catàleg curricular d'iaDaina (v0.1.0-Alpha.1).
+ * Catàleg curricular d'iaDaina: etapes, matèries, exercicis i opcions de cada selector.
+ * La versió de l'aplicació és a `versio.js`.
  */
 export const OPERACIONS_DISPONIBLES = [
   { id: "sumes", nom: "Sumes" },
@@ -7,6 +8,9 @@ export const OPERACIONS_DISPONIBLES = [
   { id: "multiplicacions", nom: "Multiplicacions" },
   { id: "divisions", nom: "Divisions" }
 ];
+
+/** Operacions amb nombres que demanen el desplegable «Nombre de xifres». */
+export const OPERACIONS_AMB_XIFRES = ["multiplicacions", "divisions"];
 
 export const DENOMINADORS_DISPONIBLES = [
   { id: "igual", nom: "Igual" },
@@ -215,3 +219,40 @@ export const CATALEG_EDUCATIU = {
     }
   }
 };
+
+const DEMO_OPERACIONS_NOMBRES = {
+  sumes: () => "sumes-portades",
+  restes: () => "restes-portades",
+  multiplicacions: ({ xifresId }) => (xifresId ? "multiplicacions-portades" : null),
+  divisions: ({ xifresId }) => (xifresId ? "divisions-pas-a-pas" : null)
+};
+
+const DEMO_OPERACIONS_FRACCIONS = {
+  sumes: ({ denominador }) => (denominador ? "fraccions-suma" : null),
+  restes: ({ denominador }) => (denominador ? "fraccions-resta" : null),
+  multiplicacions: () => "fraccions-multiplicacio",
+  divisions: () => "fraccions-divisio"
+};
+
+/**
+ * Decideix quin tipus d'activitat (`demoTipus`) s'ha de muntar segons l'exercici
+ * i les opcions triades als desplegables. Retorna una còpia de l'exercici amb el
+ * `demoTipus` resolt (o `null` si encara falta alguna selecció).
+ */
+export function resoldreDemoTipus(exercici, { operacio = null, xifresId = "", denominador = null, opcio = null } = {}) {
+  if (!exercici) return exercici;
+
+  let demoTipus;
+  if (exercici.id === "operacions-nombres") {
+    const resolutor = operacio && DEMO_OPERACIONS_NOMBRES[operacio.id];
+    demoTipus = resolutor ? resolutor({ xifresId }) : null;
+  } else if (exercici.id === "operacions-fraccions") {
+    const resolutor = operacio && DEMO_OPERACIONS_FRACCIONS[operacio.id];
+    demoTipus = resolutor ? resolutor({ denominador }) : null;
+  } else if (exercici.opcio) {
+    demoTipus = opcio ? exercici.demoBase : null;
+  } else {
+    return exercici;
+  }
+  return { ...exercici, demoTipus };
+}

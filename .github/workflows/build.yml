@@ -18,6 +18,13 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Comprovar que l'etiqueta coincideix amb js/versio.js
+        run: |
+          VERSIO_JS=$(grep -oP 'export const VERSIO = "\K[^"]+' js/versio.js || echo "")
+          if [ "$VERSIO_JS" != "${GITHUB_REF_NAME}" ]; then
+            echo "::warning title=Versió diferent::L'etiqueta (${GITHUB_REF_NAME}) no coincideix amb VERSIO a js/versio.js (${VERSIO_JS:-no trobada})."
+          fi
+
       - name: Preparar variables de versió i noms d'arxiu
         id: meta
         run: |

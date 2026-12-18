@@ -1,5 +1,6 @@
 import { GestorNavegacio } from "./gestorNavegacio.js";
 import { RenderitzadorVistes } from "./renderitzador.js";
+import { TEXT_PEU } from "./versio.js";
 
 function obtenirEtiquetaPerfil(esMobil, orientacio) {
   if (esMobil) {
@@ -30,7 +31,13 @@ function actualitzarPerfilPantalla() {
   }
 }
 
+function mostrarVersio() {
+  const peuVersio = document.getElementById("versio-app");
+  if (peuVersio) peuVersio.textContent = TEXT_PEU;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  mostrarVersio();
   actualitzarPerfilPantalla();
   window.addEventListener("resize", actualitzarPerfilPantalla, { passive: true });
   window.addEventListener("orientationchange", actualitzarPerfilPantalla, { passive: true });
@@ -43,9 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderitzador = new RenderitzadorVistes(zonaPrincipal, {
     onAccedirEtapa: (etapaId) => {
-      if (navegador && typeof navegador.seleccionarEtapa === "function") {
-        navegador.seleccionarEtapa(etapaId);
-      }
+      if (navegador) navegador.seleccionarEtapa(etapaId);
     }
   });
 
@@ -55,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  renderitzador.renderitzar(navegador.obtenirContext ? navegador.obtenirContext() : null);
+  renderitzador.renderitzar(navegador.obtenirContextActual());
 
   if (btnPantallaCompleta) {
     const actualitzarEstatPantallaCompleta = () => {
@@ -82,11 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (btnReiniciar) {
     btnReiniciar.addEventListener("click", () => {
-      if (typeof navegador.reiniciar === "function") {
-        navegador.reiniciar();
-      } else if (typeof navegador.reiniciarSeleccio === "function") {
-        navegador.reiniciarSeleccio();
-      }
+      navegador.reiniciar();
     });
   }
 });

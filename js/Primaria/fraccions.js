@@ -6,13 +6,10 @@
 import {
   escapeHtml,
   nombreAleatori,
-  netejarEinesOperacionsXifresCapcalera,
   muntarEinesCapcalera,
   vincularTeclat,
   confetiHtml
-} from "../operacions_comu.js";
-
-export { netejarEinesOperacionsXifresCapcalera as netejarEinesFraccionsCapcalera };
+} from "../utilitats_activitats.js";
 
 const mcdEnters = (a, b) => (b === 0 ? a : mcdEnters(b, a % b));
 const mcmEnters = (a, b) => (a / mcdEnters(a, b)) * b;

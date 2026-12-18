@@ -9,15 +9,12 @@ import {
   xifresDretaAEsquerra,
   enter,
   nombreAleatori,
-  netejarEinesOperacionsXifresCapcalera,
   muntarEinesCapcalera,
   vincularTeclat,
   graellaVertical,
   confetiHtml
-} from "../operacions_comu.js";
+} from "../utilitats_activitats.js";
 import { construirPassosMultiplicacio } from "./multiplicacions.js";
-
-export { netejarEinesOperacionsXifresCapcalera as netejarEinesDivisionsCapcalera };
 
 function nomPosicio(idx) {
   return NOMS_POSICIO[idx] || `columna ${idx + 1}`;

@@ -152,19 +152,6 @@ export class FactorsPrimersModel {
   }
 }
 
-export function netejarEinesFactorsPrimersCapcalera() {
-  document.body.classList.remove("mode-factors-primers");
-  const contenidorCapcalera = document.getElementById("eines-factors-primers-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-factors-primers");
-  }
-}
-
 function renderitzarPotenciesHtml(termes, prefix = "") {
   const parts = (termes || [])
     .map(

@@ -159,19 +159,6 @@ export class DiftongsHiatModel {
   }
 }
 
-export function netejarEinesDiftongsCapcalera() {
-  document.body.classList.remove("mode-diftongs-hiats");
-  const contenidorCapcalera = document.getElementById("eines-diftongs-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-diftongs");
-  }
-}
-
 function renderitzarMenuPrincipal(model) {
   return `
     <div class="dh-vista dh-menu">

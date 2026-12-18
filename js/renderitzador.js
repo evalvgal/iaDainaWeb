@@ -1,16 +1,16 @@
 import {
-  muntarSimulador, netejarEinesDibuixCapcalera,
-  muntarLectoescriptura, netejarEinesLectoescripturaCapcalera,
-  muntarAccentuacio, netejarEinesAccentuacioCapcalera,
-  muntarDiacritics, netejarEinesDiacriticsCapcalera,
-  muntarDiftongsHiat, netejarEinesDiftongsCapcalera,
-  muntarDUC, netejarEinesDUCCapcalera,
-  muntarConcepteUDC, netejarEinesConcepteUDCCapcalera,
-  muntarFactorsPrimers, netejarEinesFactorsPrimersCapcalera,
-  muntarMcmMcd, netejarEinesMcmMcdCapcalera,
-  muntarSumesPortades, netejarEinesSumesPortadesCapcalera,
-  muntarRestesPortades, netejarEinesRestesPortadesCapcalera,
-  muntarMultiplicacions, netejarEinesMultiplicacionsCapcalera,
+  muntarSimulador,
+  muntarLectoescriptura,
+  muntarAccentuacio,
+  muntarDiacritics,
+  muntarDiftongsHiat,
+  muntarDUC,
+  muntarConcepteUDC,
+  muntarFactorsPrimers,
+  muntarMcmMcd,
+  muntarSumesPortades,
+  muntarRestesPortades,
+  muntarMultiplicacions,
   muntarDivisions,
   muntarFraccions,
   muntarAnalisiSintactica,
@@ -20,32 +20,58 @@ import {
   muntarDerivades,
   muntarIntegrals
 } from "./activitats.js";
+import { netejarEinesCapcalera } from "./utilitats_activitats.js";
+
+/**
+ * Registre d'activitats: `demoTipus` (definit al catàleg) → funció de muntatge.
+ * Per afegir una activitat nova: importar-la a `activitats.js` i afegir-la aquí.
+ * Cada funció rep `(context, contenidor)`.
+ */
+const MUNTADORS = {
+  // Infantil
+  "dibuix": (_context, contenidor) => muntarSimulador("dibuix", contenidor),
+  "lectoescriptura": muntarLectoescriptura,
+
+  // Primària · Llengua
+  "accentuacio": muntarAccentuacio,
+  "diacritics": muntarDiacritics,
+  "diftongs-hiats": muntarDiftongsHiat,
+  "regla-duc": muntarDUC,
+
+  // Primària · Matemàtiques
+  "concepte-udc": muntarConcepteUDC,
+  "factors-primers": muntarFactorsPrimers,
+  "mcm-mcd": muntarMcmMcd,
+  "sumes-portades": muntarSumesPortades,
+  "restes-portades": muntarRestesPortades,
+  "multiplicacions-portades": muntarMultiplicacions,
+  "divisions-pas-a-pas": muntarDivisions,
+  "fraccions-suma": muntarFraccions,
+  "fraccions-resta": muntarFraccions,
+  "fraccions-multiplicacio": muntarFraccions,
+  "fraccions-divisio": muntarFraccions,
+
+  // ESO
+  "eso-analisi-sintactica": muntarAnalisiSintactica,
+  "eso-equacions": muntarEquacions,
+  "eso-polinomis": muntarPolinomis,
+  "eso-sistemes": muntarSistemes,
+
+  // Batxillerat
+  "batx-derivades": muntarDerivades,
+  "batx-integrals": muntarIntegrals
+};
 
 export class RenderitzadorVistes {
-  constructor(contenidorPrincipal, { onAccedirEtapa }) {
+  constructor(contenidorPrincipal, { onAccedirEtapa } = {}) {
     this.contenidor = contenidorPrincipal;
     this.onAccedirEtapa = onAccedirEtapa;
-  }
-
-  netejarTotesLesEinesCapcalera() {
-    netejarEinesDibuixCapcalera();
-    netejarEinesLectoescripturaCapcalera();
-    netejarEinesAccentuacioCapcalera();
-    netejarEinesDiacriticsCapcalera();
-    netejarEinesDiftongsCapcalera();
-    netejarEinesDUCCapcalera();
-    netejarEinesConcepteUDCCapcalera();
-    netejarEinesFactorsPrimersCapcalera();
-    netejarEinesMcmMcdCapcalera();
-    netejarEinesSumesPortadesCapcalera();
-    netejarEinesRestesPortadesCapcalera();
-    netejarEinesMultiplicacionsCapcalera();
   }
 
   renderitzar(context) {
     const { exercici } = context || {};
 
-    this.netejarTotesLesEinesCapcalera();
+    netejarEinesCapcalera();
 
     if (!exercici || !exercici.demoTipus) {
       this.contenidor.innerHTML = "";
@@ -55,84 +81,13 @@ export class RenderitzadorVistes {
     this.contenidor.innerHTML = `<div id="contenidor-simulador"></div>`;
     const contenidorSimulador = document.getElementById("contenidor-simulador");
 
-    if (exercici.demoTipus === "lectoescriptura") {
-      muntarLectoescriptura(context, contenidorSimulador);
+    const muntar = MUNTADORS[exercici.demoTipus];
+    if (muntar) {
+      muntar(context, contenidorSimulador);
       return;
     }
 
-    if (exercici.demoTipus === "accentuacio") {
-      muntarAccentuacio(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "diacritics") {
-      muntarDiacritics(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "diftongs-hiats") {
-      muntarDiftongsHiat(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "regla-duc") {
-      muntarDUC(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "concepte-udc") {
-      muntarConcepteUDC(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "factors-primers") {
-      muntarFactorsPrimers(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "mcm-mcd") {
-      muntarMcmMcd(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "sumes-portades") {
-      muntarSumesPortades(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "restes-portades") {
-      muntarRestesPortades(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "multiplicacions-portades") {
-      muntarMultiplicacions(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus === "divisions-pas-a-pas") {
-      muntarDivisions(context, contenidorSimulador);
-      return;
-    }
-
-    if (exercici.demoTipus.startsWith("fraccions-")) {
-      muntarFraccions(context, contenidorSimulador);
-      return;
-    }
-
-    const muntadorsEso = {
-      "eso-analisi-sintactica": muntarAnalisiSintactica,
-      "eso-equacions": muntarEquacions,
-      "eso-polinomis": muntarPolinomis,
-      "eso-sistemes": muntarSistemes,
-      "batx-derivades": muntarDerivades,
-      "batx-integrals": muntarIntegrals
-    };
-    if (muntadorsEso[exercici.demoTipus]) {
-      muntadorsEso[exercici.demoTipus](context, contenidorSimulador);
-      return;
-    }
-
+    // Tipus desconegut: es deixa que el simulador d'Infantil el netegi.
     muntarSimulador(exercici.demoTipus, contenidorSimulador);
   }
 }

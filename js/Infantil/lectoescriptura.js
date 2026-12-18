@@ -1,3 +1,4 @@
+import { netejarEinesCapcalera } from "../utilitats_activitats.js";
 const BLANC = "#ffffff";
 const FONS_PISSARRA = "#f0f8ff";
 const GRIS_GUIA = "#d2d7dc";
@@ -426,19 +427,6 @@ function calcularTracosNecessaris(element, tipusTreball, caixaId) {
   return ["0", "3", "8"].includes(elemUp) ? 1 : 2;
 }
 
-export function netejarEinesLectoescripturaCapcalera() {
-  document.body.classList.remove("mode-lectoescriptura");
-  const contenidor = document.getElementById("eines-lectoescriptura-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidor) {
-    contenidor.innerHTML = "";
-    contenidor.classList.add("ocult");
-  }
-  if (accionsCapcalera && !accionsCapcalera.classList.contains("amb-eines-dibuix")) {
-    accionsCapcalera.classList.remove("amb-eines-lectoescriptura");
-  }
-}
-
 export function muntarLectoescriptura(context, contenidor) {
   const { lectoTipus, lectoCaixa, lectoElement } = context || {};
   const contenidorEines = document.getElementById("eines-lectoescriptura-capcalera");
@@ -448,7 +436,7 @@ export function muntarLectoescriptura(context, contenidor) {
 
   // Si encara no s'ha triat un element concret (lletra o nombre), mostrem la fitxa guia
   if (!lectoTipus || (lectoTipus.id === "lletres" && !lectoCaixa) || !lectoElement) {
-    netejarEinesLectoescripturaCapcalera();
+    netejarEinesCapcalera();
     document.body.classList.add("mode-lectoescriptura");
 
     let titolEtiqueta = "Lectoescriptura · Infantil (I3-I5)";

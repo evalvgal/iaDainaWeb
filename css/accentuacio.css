@@ -1,0 +1,357 @@
+/* ==========================================
+   ACTIVITAT: ACCENTUACIÓ DE PARAULES
+   ========================================== */
+body.mode-accentuacio {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body.mode-accentuacio .contenidor-principal {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem max(0.5rem, env(safe-area-inset-right)) calc(var(--alcada-footer) + 0.45rem) max(0.5rem, env(safe-area-inset-left));
+  min-height: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+}
+
+.panell-accentuacio {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  background-color: #ffffff;
+  border: 2px solid var(--color-vora);
+  border-radius: var(--radi-gran);
+  -webkit-box-shadow: var(--ombra-suau);
+  box-shadow: var(--ombra-suau);
+  padding: clamp(0.85rem, 1.8vw, 1.45rem);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.accent-contingut-dinamic {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.targeta-accentuacio {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+.capcalera-norma-accent {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-align: baseline;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.titol-norma-accent {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: #322850;
+}
+
+.text-norma-accent {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.25vw, 1.1rem);
+  font-weight: 700;
+  color: #6e648c;
+}
+
+.subtitol-exemples-accent {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #322850;
+}
+
+.llista-exemples-accent {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 0.4rem;
+}
+
+.fila-exemple-accent {
+  background-color: #faf8ff;
+  border: 1px solid #dcd2f0;
+  border-radius: 12px;
+  padding: 0.45rem 0.85rem;
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(160px, 1fr) minmax(180px, 1.4fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.paraula-exemple-accent {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #322850;
+}
+
+.silabes-exemple-accent {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.caixa-silaba {
+  min-width: 40px;
+  height: 34px;
+  padding: 0 0.42rem;
+  border-radius: 8px;
+  border: 2px solid #78a0dc;
+  background-color: #e6f0ff;
+  color: #322850;
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.caixa-silaba.silaba-accentuada {
+  color: #ff5a5a;
+}
+
+.caixa-silaba.silaba-joc {
+  min-width: 56px;
+  height: 52px;
+  border-radius: 12px;
+  font-size: 1.45rem;
+}
+
+.rao-exemple-accent {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #6e648c;
+}
+
+.controls-acc-capcalera {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  flex-wrap: nowrap;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-acc-nav {
+  background-color: #5aa0ff;
+  color: #ffffff;
+  border: 2px solid #322850;
+  border-radius: 10px;
+  padding: 0.3rem 0.75rem;
+  font-size: clamp(0.72rem, 0.14vw + 0.68rem, 0.84rem);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.btn-acc-nav:hover {
+  background-color: #3c82e6;
+}
+
+.indicador-norma-accent {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #322850;
+  white-space: nowrap;
+  padding: 0 0.15rem;
+}
+
+.targeta-joc-accent {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.instruccio-joc-accent {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  color: #322850;
+}
+
+.paraula-joc-accent {
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  color: #5aa0ff;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.detalls-pas-joc {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 120px;
+}
+
+.pregunta-joc-accent {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+  color: #322850;
+}
+
+.resposta-joc-accent {
+  margin: 0;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+}
+
+.estat-accent-si {
+  color: #ff5a5a;
+}
+
+.estat-accent-no {
+  color: #3cb464;
+}
+
+.rao-joc-accent {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  font-weight: 700;
+  color: #322850;
+  max-width: 760px;
+}
+
+.bloc-silabes-joc {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.titol-silabes-joc {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #6e648c;
+}
+
+.silabes-joc-contenidor {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-acc-accio-joc {
+  background-color: #78d28c;
+  color: #ffffff;
+  border: 2px solid #322850;
+  border-radius: 10px;
+  padding: 0.3rem 0.9rem;
+  font-size: clamp(0.72rem, 0.14vw + 0.68rem, 0.84rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.btn-acc-accio-joc:hover {
+  background-color: #5ab46e;
+}
+
+@media (max-width: 760px) {
+  .fila-exemple-accent {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+}

@@ -1,0 +1,62 @@
+/* ==========================================================================
+   RESTES AMB PORTADES (Primària - Matemàtiques - Operacions amb nombres - Restes)
+   ========================================================================== */
+
+body.mode-restes-portades .contenidor-principal {
+  max-width: 100%;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+.restes-digit-superior-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.restes-un-superior {
+  position: relative;
+  top: -0.18em;
+  margin-right: 0.08em;
+  font-size: 0.72em;
+  font-weight: 900;
+  color: #dc3cc8;
+}
+
+.restes-fila-subtrahend {
+  position: relative;
+}
+
+.restes-portada-badge,
+.restes-portada-placeholder {
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.restes-portada-badge {
+  background: #ffdcf8;
+  border: 2px solid #dc3cc8;
+  color: #dc3cc8;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.restes-digit-compensat {
+  color: #dc3cc8;
+}
+
+.sumes-particula-portada.restes-particula-lila {
+  background: #ffdcf8;
+  border-color: #dc3cc8;
+  color: #dc3cc8;
+  font-size: 1.15rem;
+}

@@ -201,19 +201,6 @@ export class McmMcdModel {
   }
 }
 
-export function netejarEinesMcmMcdCapcalera() {
-  document.body.classList.remove("mode-mcm-mcd");
-  const contenidorCapcalera = document.getElementById("eines-mcm-mcd-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-mcm-mcd");
-  }
-}
-
 function renderitzarPotenciesHtml(termes, prefix = "", sufix = "") {
   const parts = (termes || [])
     .map(

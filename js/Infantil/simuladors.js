@@ -1,3 +1,4 @@
+import { netejarEinesCapcalera } from "../utilitats_activitats.js";
 const BLANC_LLENC_CSS = "#ffffff";
 const BLANC_LLENC_RGB = [255, 255, 255];
 
@@ -324,25 +325,12 @@ function rgbToCss(rgb) {
   return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
 }
 
-export function netejarEinesDibuixCapcalera() {
-  document.body.classList.remove("mode-dibuix");
-  const contenidorCapcalera = document.getElementById("eines-dibuix-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-dibuix");
-  }
-}
-
 export function muntarSimulador(tipus, contenidor) {
   const contenidorEines = document.getElementById("eines-dibuix-capcalera");
   const accionsCapcalera = document.querySelector(".accions-capcalera");
 
   if (tipus !== "dibuix") {
-    netejarEinesDibuixCapcalera();
+    netejarEinesCapcalera();
     contenidor.innerHTML = "";
     return;
   }

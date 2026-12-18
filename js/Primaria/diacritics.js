@@ -170,19 +170,6 @@ function renderitzarTargetaDiacritic(dades, tipus) {
   `;
 }
 
-export function netejarEinesDiacriticsCapcalera() {
-  document.body.classList.remove("mode-diacritics");
-  const contenidorCapcalera = document.getElementById("eines-diacritics-capcalera");
-  const accionsCapcalera = document.querySelector(".accions-capcalera");
-  if (contenidorCapcalera) {
-    contenidorCapcalera.innerHTML = "";
-    contenidorCapcalera.classList.add("ocult");
-  }
-  if (accionsCapcalera) {
-    accionsCapcalera.classList.remove("amb-eines-diacritics");
-  }
-}
-
 export function muntarDiacritics(_context, contenidor) {
   const model = new DiacriticsModel();
 
