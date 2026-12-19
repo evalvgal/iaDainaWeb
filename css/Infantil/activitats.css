@@ -108,6 +108,36 @@
   background-color: #1e8c4b;
 }
 
+/* Botó Desar el dibuix (blanc, al costat de Pantalla completa) */
+.btn-desar-dibuix {
+  display: -webkit-inline-box;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  gap: 0.3rem;
+  background-color: #ffffff;
+  color: var(--color-text);
+  border: 1px solid var(--color-vora);
+  cursor: pointer;
+}
+.btn-desar-dibuix:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #bcccdc;
+}
+.btn-desar-dibuix:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.btn-desar-dibuix.ocult {
+  display: none;
+}
+.icona-btn-desar {
+  font-size: 1rem;
+  line-height: 1;
+}
+
 .eines-dibuix-capcalera {
   position: relative;
 }

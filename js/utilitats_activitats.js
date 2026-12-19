@@ -57,6 +57,11 @@ export function netejarEinesCapcalera() {
   for (const cls of Array.from(accionsCapcalera.classList)) {
     if (cls.startsWith("amb-eines-")) accionsCapcalera.classList.remove(cls);
   }
+  const btnDesarDibuix = document.getElementById("btn-desar-dibuix");
+  if (btnDesarDibuix) {
+    btnDesarDibuix.classList.add("ocult");
+    btnDesarDibuix.disabled = true;
+  }
 }
 
 export function muntarEinesCapcalera() {

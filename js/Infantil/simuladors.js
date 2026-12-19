@@ -384,6 +384,7 @@ export function muntarSimulador(tipus, contenidor) {
   const btnLlapis = arrelEines.querySelector("#btn-llapis");
   const paletaColors = arrelEines.querySelector(".paleta-colors");
   const botonsColor = Array.from(arrelEines.querySelectorAll(".btn-color"));
+  const btnDesar = document.getElementById("btn-desar-dibuix");
 
   let ampleCss = 0;
   let alcadaCss = 0;
@@ -400,6 +401,10 @@ export function muntarSimulador(tipus, contenidor) {
     btnGoma.disabled = model.animant;
     btnAnimar.disabled = model.tracos.length === 0;
     btnPersonatge.disabled = model.tracos.length === 0;
+
+    if (btnDesar) {
+      btnDesar.disabled = model.animant || (model.tracos.length === 0 && !model.tracActual);
+    }
 
     const iconaAnimar = btnAnimar.querySelector(".icona-eina");
     if (iconaAnimar) {
@@ -476,6 +481,7 @@ export function muntarSimulador(tipus, contenidor) {
     if (e.cancelable) e.preventDefault();
     if (model.animant) return;
     dibuixant = true;
+    if (btnDesar) btnDesar.classList.remove("ocult");
     model.iniciarTrac(obtenirPunt(e), BLANC_LLENC_RGB);
     sincronitzarEstatUI();
   };
@@ -573,6 +579,72 @@ export function muntarSimulador(tipus, contenidor) {
     });
   }
 
+  const generarBlobDibuix = () => {
+    const sortida = document.createElement("canvas");
+    sortida.width = canvas.width;
+    sortida.height = canvas.height;
+    const ctxSortida = sortida.getContext("2d");
+    ctxSortida.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctxSortida.fillStyle = BLANC_LLENC_CSS;
+    ctxSortida.fillRect(0, 0, ampleCss, alcadaCss);
+    for (const trac of model.tracos) {
+      renderitzarTracIndividual(ctxSortida, trac.punts, trac.color, trac.gruix);
+    }
+    return new Promise((resol, rebutja) => {
+      sortida.toBlob(
+        (blob) => (blob ? resol(blob) : rebutja(new Error("No s'ha pogut generar la imatge PNG"))),
+        "image/png"
+      );
+    });
+  };
+
+  const desarDibuix = async () => {
+    if (!btnDesar || btnDesar.disabled) return;
+    btnDesar.disabled = true;
+    try {
+      const blob = await generarBlobDibuix();
+      const ara = new Date();
+      const dosDigits = (n) => String(n).padStart(2, "0");
+      const marcaTemps = `${ara.getFullYear()}-${dosDigits(ara.getMonth() + 1)}-${dosDigits(ara.getDate())}_${dosDigits(ara.getHours())}-${dosDigits(ara.getMinutes())}-${dosDigits(ara.getSeconds())}`;
+      const nomFitxer = `dibuix-iaDaina-${marcaTemps}.png`;
+
+      // Selector del sistema: permet triar el lloc exacte on desar la imatge
+      if (typeof window.showSaveFilePicker === "function") {
+        const gestor = await window.showSaveFilePicker({
+          suggestedName: nomFitxer,
+          types: [{ description: "Imatge PNG", accept: { "image/png": [".png"] } }]
+        });
+        const escriptori = await gestor.createWritable();
+        await escriptori.write(blob);
+        await escriptori.close();
+      } else {
+        // Reserva per a navegadors sense File System Access API:
+        // descàrrega directa (es desa a la carpeta de descàrregues)
+        const url = URL.createObjectURL(blob);
+        const enllac = document.createElement("a");
+        enllac.href = url;
+        enllac.download = nomFitxer;
+        document.body.appendChild(enllac);
+        enllac.click();
+        enllac.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+    } catch (error) {
+      // Ignorem la cancel·lació del quadre de desament
+      if (!error || error.name !== "AbortError") {
+        console.error("Error en desar el dibuix:", error);
+      }
+    } finally {
+      sincronitzarEstatUI();
+    }
+  };
+
+  if (btnDesar) {
+    btnDesar.addEventListener("click", () => {
+      desarDibuix();
+    });
+  }
+
   const gestionarTeclat = (e) => {
     if (!document.body.contains(canvas)) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
@@ -587,34 +659,34 @@ export function muntarSimulador(tipus, contenidor) {
   };
   document.addEventListener("keydown", gestionarTeclat);
 
-  const renderitzarTracIndividual = (punts, colorRgb, gruix) => {
+  const renderitzarTracIndividual = (desti, punts, colorRgb, gruix) => {
     if (!punts || punts.length === 0) return;
     const colorCss = rgbToCss(colorRgb);
-    ctx.fillStyle = colorCss;
-    ctx.strokeStyle = colorCss;
-    ctx.lineWidth = gruix;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    desti.fillStyle = colorCss;
+    desti.strokeStyle = colorCss;
+    desti.lineWidth = gruix;
+    desti.lineCap = "round";
+    desti.lineJoin = "round";
 
     if (punts.length === 1) {
-      ctx.beginPath();
-      ctx.arc(punts[0][0], punts[0][1], Math.max(1, gruix / 2), 0, Math.PI * 2);
-      ctx.fill();
+      desti.beginPath();
+      desti.arc(punts[0][0], punts[0][1], Math.max(1, gruix / 2), 0, Math.PI * 2);
+      desti.fill();
       return;
     }
 
-    ctx.beginPath();
-    ctx.moveTo(punts[0][0], punts[0][1]);
+    desti.beginPath();
+    desti.moveTo(punts[0][0], punts[0][1]);
     for (let i = 1; i < punts.length; i++) {
-      ctx.lineTo(punts[i][0], punts[i][1]);
+      desti.lineTo(punts[i][0], punts[i][1]);
     }
-    ctx.stroke();
+    desti.stroke();
 
     const radiPunt = Math.max(1, gruix / 2);
     for (const p of punts) {
-      ctx.beginPath();
-      ctx.arc(p[0], p[1], radiPunt, 0, Math.PI * 2);
-      ctx.fill();
+      desti.beginPath();
+      desti.arc(p[0], p[1], radiPunt, 0, Math.PI * 2);
+      desti.fill();
     }
   };
 
@@ -759,7 +831,7 @@ export function muntarSimulador(tipus, contenidor) {
 
     if (!model.animant) {
       for (const trac of totsTracos) {
-        renderitzarTracIndividual(trac.punts, trac.color, trac.gruix);
+        renderitzarTracIndividual(ctx, trac.punts, trac.color, trac.gruix);
       }
       return;
     }
@@ -811,7 +883,7 @@ export function muntarSimulador(tipus, contenidor) {
 
         for (const trac of grupTracos) {
           const puntsElem = trac.punts.map(([px, py]) => [px + dx, py + rebotY]);
-          renderitzarTracIndividual(puntsElem, trac.color, trac.gruix);
+          renderitzarTracIndividual(ctx, puntsElem, trac.color, trac.gruix);
         }
 
         dibuixarAnatomiaPersonatge(
@@ -872,7 +944,7 @@ export function muntarSimulador(tipus, contenidor) {
         return [fx, fy];
       });
 
-      renderitzarTracIndividual(puntsTransformats, trac.color, trac.gruix);
+      renderitzarTracIndividual(ctx, puntsTransformats, trac.color, trac.gruix);
     }
   };
 
