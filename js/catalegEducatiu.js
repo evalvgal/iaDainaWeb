@@ -63,7 +63,8 @@ export const CATALEG_EDUCATIU = {
     teMateries: false,
     exercicis: [
       { id: "dibuix-animat", nom: "Dibuix animat", demoTipus: "dibuix" },
-      { id: "lectoescriptura", nom: "Lectoescriptura", demoTipus: "lectoescriptura", teLectoescriptura: true }
+      { id: "lectoescriptura", nom: "Lectoescriptura", demoTipus: "lectoescriptura", teLectoescriptura: true },
+      { id: "paraules", nom: "Paraules", demoTipus: "paraules" }
     ]
   },
 

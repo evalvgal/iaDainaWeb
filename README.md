@@ -26,6 +26,8 @@ Autora: **Eva Valverde Galcerán**
 
   7. **Nombre de xifres** *(condicional)*: apareix en **Operacions amb nombres** quan l'operació és **Multiplicacions** o **Divisions**, amb les opcions **1 xifra**, **2 xifres** i **3 xifres**.
 
+* **Activitat «Paraules» d'Infantil (I3-I5):** surt una imatge aleatòria i, a sota, tantes ratlles com lletres té la paraula; les lletres apareixen desordenades i cal tocar-les en l'ordre correcte perquè la paraula quedi bé. Tocar una lletra ja col·locada la torna al banc. La capçalera hi afegeix els botons **Paraula nova** (imatge i paraula noves) i **Comprovar paraula** (comprova si és correcta); també admet teclat (lletres, **Retrocés** per esborrar i **Intro** per comprovar).
+
 * **Activitats pas a pas amb dreceres de teclat:** les activitats de nombres, fraccions, ESO i Batxillerat es mostren en un sol requadre (operació a l'esquerra, explicació a la dreta). **Intro** o **Espai** avança al pas següent i **N** genera un exercici nou.
 
 * **Seleccionables en una sola línia i escalat progressiu:** els desplegables romanen en una fila horitzontal i redueixen mides a mesura que n'apareixen més.
@@ -48,7 +50,8 @@ iaDainaWeb/
 │   ├── navegacio.css            # Barra superior, desplegables en una línia i adaptació responsiva
 │   ├── eines_comunes.css        # Botons «Següent pas / Nou exercici» i confeti compartits
 │   ├── Infantil/                # Estils d'Infantil
-│   │   └── activitats.css       # Eines i fitxes d'Infantil (dibuix animat i lectoescriptura)
+│   │   ├── activitats.css       # Eines i fitxes d'Infantil (dibuix animat i lectoescriptura)
+│   │   └── paraules.css         # Activitat «Paraules»: imatge, ratlles i lletres
 │   ├── Primaria/                # Estils de Primària
 │   │   ├── accentuacio.css      # Accentuació de paraules
 │   │   ├── diacritics.css       # Accents diacrítics
@@ -78,7 +81,9 @@ iaDainaWeb/
     ├── utilitats_activitats.js  # Utilitats compartides: neteja de capçalera, botons, teclat, graella, confeti
     ├── Infantil/                # Activitats d'Infantil (I3-I5)
     │   ├── simuladors.js        # Pissarra tàctil amb Pointer Events
-    │   └── lectoescriptura.js   # Lectoescriptura
+    │   ├── lectoescriptura.js   # Lectoescriptura
+    │   ├── paraules.js          # Activitat «Paraules»: reconèixer imatges i ordenar lletres
+    │   └── paraules_dades.js    # Banc de paraules amb il·lustracions SVG
     ├── Primaria/                # Activitats de Primària
     │   ├── accentuacio.js       # Accentuació de paraules
     │   ├── accentuacio_dades.js # Normes d'accentuació (dades compartides amb el selector de normes)

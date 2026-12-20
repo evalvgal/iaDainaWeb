@@ -248,3 +248,23 @@ body.mode-lectoescriptura .contenidor-principal {
   min-height: 0;
   overflow: hidden;
 }
+
+/* Mode paraules: l'activitat ocupa tota la pantalla, sense scroll de pàgina */
+body.mode-paraules {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+body.mode-paraules .contenidor-principal {
+  -webkit-box-flex: 1;
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.45rem max(0.5rem, env(safe-area-inset-right)) calc(var(--alcada-footer) + 0.45rem) max(0.5rem, env(safe-area-inset-left));
+  min-height: 0;
+  overflow: hidden;
+}

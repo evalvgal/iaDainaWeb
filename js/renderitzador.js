@@ -1,6 +1,7 @@
 import {
   muntarSimulador,
   muntarLectoescriptura,
+  muntarParaules,
   muntarAccentuacio,
   muntarDiacritics,
   muntarDiftongsHiat,
@@ -31,6 +32,7 @@ const MUNTADORS = {
   // Infantil
   "dibuix": (_context, contenidor) => muntarSimulador("dibuix", contenidor),
   "lectoescriptura": muntarLectoescriptura,
+  "paraules": muntarParaules,
 
   // Primària · Llengua
   "accentuacio": muntarAccentuacio,
