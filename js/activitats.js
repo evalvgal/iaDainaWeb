@@ -5,6 +5,7 @@
 export { muntarSimulador } from "./Infantil/simuladors.js";
 export { muntarLectoescriptura } from "./Infantil/lectoescriptura.js";
 export { muntarParaules } from "./Infantil/paraules.js";
+export { muntarNombres } from "./Infantil/nombres.js";
 export { muntarAccentuacio } from "./Primaria/accentuacio.js";
 export { muntarDiacritics } from "./Primaria/diacritics.js";
 export { muntarDiftongsHiat } from "./Primaria/diftongs_hiats.js";

@@ -7,6 +7,7 @@ import {
   LECTOESCRIPTURA_OPCIONS,
   LECTOESCRIPTURA_CAIXA,
   NOMBRES_0_A_9,
+  NOMBRES_SUBACTIVITATS,
   LLETRES_A_Z_MAJUSCULES,
   LLETRES_A_Z_MINUSCULES,
   ACCENTUACIO_MODES,
@@ -31,7 +32,8 @@ const ESTAT_BUIT = Object.freeze({
   operacioId: "",
   denominadorId: "",
   xifresId: "",
-  opcioId: ""
+  opcioId: "",
+  nombresSubId: ""
 });
 
 /**
@@ -75,6 +77,9 @@ export class GestorNavegacio {
     this.labelOpcio = $("label-opcio");
     this.selectOpcio = $("select-opcio");
 
+    this.contenidorNombresSub = $("contenidor-nombres-sub");
+    this.selectNombresSub = $("select-nombres-sub");
+
     this.estat = { ...ESTAT_BUIT };
 
     this.vincularEsdeveniments();
@@ -97,7 +102,8 @@ export class GestorNavegacio {
       [this.selectOperacio, "seleccionarOperacio"],
       [this.selectDenominador, "seleccionarDenominador"],
       [this.selectXifres, "seleccionarXifres"],
-      [this.selectOpcio, "seleccionarOpcio"]
+      [this.selectOpcio, "seleccionarOpcio"],
+      [this.selectNombresSub, "seleccionarNombresSub"]
     ];
     for (const [select, metode] of enllacos) {
       select.addEventListener("change", () => this[metode](select.value));
@@ -134,6 +140,7 @@ export class GestorNavegacio {
     this.amagarDesplegableAccentuacio();
     this.amagarDesplegableOperacions();
     this.amagarDesplegableDenominador();
+    this.amagarDesplegableNombresSub();
   }
 
   // ---------------------------------------------------------------------------
@@ -219,6 +226,8 @@ export class GestorNavegacio {
 
     if (exercici && exercici.teLectoescriptura) {
       this.mostrarDesplegableLectoTipus();
+    } else if (exercici && exercici.teNombres) {
+      this.mostrarDesplegableNombresSub();
     } else if (exercici && exercici.teAccentuacio) {
       this.mostrarDesplegableAccentuacio();
     } else if (exercici && exercici.teOperacions) {
@@ -388,6 +397,35 @@ export class GestorNavegacio {
     });
     this.amagarDesplegableLectoCaixa();
     this.amagarDesplegableLectoElement();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Nombres d'Infantil: desplegable «3. Subactivitat»
+  // ---------------------------------------------------------------------------
+
+  seleccionarNombresSub(subId) {
+    this.estat.nombresSubId = subId;
+    this.selectNombresSub.value = subId;
+    this.notificarCanvi();
+  }
+
+  mostrarDesplegableNombresSub() {
+    this.mostrarSubdesplegable({
+      contenidor: this.contenidorNombresSub,
+      select: this.selectNombresSub,
+      classeBarra: "amb-nombres-sub",
+      llista: NOMBRES_SUBACTIVITATS,
+      placeholder: "-- Selecciona la subactivitat --"
+    });
+  }
+
+  amagarDesplegableNombresSub() {
+    this.amagarSubdesplegable({
+      contenidor: this.contenidorNombresSub,
+      select: this.selectNombresSub,
+      classesBarra: ["amb-nombres-sub"],
+      placeholder: "-- Selecciona la subactivitat --"
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -586,7 +624,8 @@ export class GestorNavegacio {
       etapaId, materiaId, exerciciId,
       lectoTipusId, lectoCaixaId, lectoElementId,
       accModeId, accNormaId,
-      operacioId, denominadorId, xifresId, opcioId
+      operacioId, denominadorId, xifresId, opcioId,
+      nombresSubId
     } = this.estat;
 
     const etapa = etapaId ? CATALEG_EDUCATIU[etapaId] : null;
@@ -658,8 +697,13 @@ export class GestorNavegacio {
         ? exercici.opcio.opcions.find((o) => o.id === opcioId) || null
         : null;
 
+    const nombresSub =
+      exercici && exercici.teNombres && nombresSubId
+        ? NOMBRES_SUBACTIVITATS.find((s) => s.id === nombresSubId) || null
+        : null;
+
     // El catàleg decideix quina activitat toca segons el que s'ha triat.
-    exercici = resoldreDemoTipus(exercici, { operacio, xifresId, denominador, opcio });
+    exercici = resoldreDemoTipus(exercici, { operacio, xifresId, denominador, opcio, nombresSub });
 
     return {
       etapa,
@@ -673,7 +717,8 @@ export class GestorNavegacio {
       operacio,
       denominador,
       xifres,
-      opcio
+      opcio,
+      nombresSub
     };
   }
 

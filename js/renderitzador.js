@@ -2,6 +2,7 @@ import {
   muntarSimulador,
   muntarLectoescriptura,
   muntarParaules,
+  muntarNombres,
   muntarAccentuacio,
   muntarDiacritics,
   muntarDiftongsHiat,
@@ -33,6 +34,9 @@ const MUNTADORS = {
   "dibuix": (_context, contenidor) => muntarSimulador("dibuix", contenidor),
   "lectoescriptura": muntarLectoescriptura,
   "paraules": muntarParaules,
+  "nombres-sillabes": muntarNombres,
+  "nombres-anterior-posterior": muntarNombres,
+  "nombres-descomposicio": muntarNombres,
 
   // Primària · Llengua
   "accentuacio": muntarAccentuacio,

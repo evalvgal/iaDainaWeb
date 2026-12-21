@@ -23,6 +23,13 @@ export const XIFRES_DISPONIBLES = [
   { id: "3", nom: "3 xifres" }
 ];
 
+/** Subactivitats de l'activitat «Nombres» d'Infantil. */
+export const NOMBRES_SUBACTIVITATS = [
+  { id: "sillabes", nom: "Sil·labes" },
+  { id: "anterior-posterior", nom: "Anterior i Posterior" },
+  { id: "descomposicio", nom: "Descomposició" }
+];
+
 export const LECTOESCRIPTURA_OPCIONS = [
   { id: "nombres", nom: "Nombres" },
   { id: "lletres", nom: "Lletres" }
@@ -64,6 +71,7 @@ export const CATALEG_EDUCATIU = {
     exercicis: [
       { id: "dibuix-animat", nom: "Dibuix animat", demoTipus: "dibuix" },
       { id: "lectoescriptura", nom: "Lectoescriptura", demoTipus: "lectoescriptura", teLectoescriptura: true },
+      { id: "nombres", nom: "Nombres", demoTipus: null, teNombres: true },
       { id: "paraules", nom: "Paraules", demoTipus: "paraules" }
     ]
   },
@@ -240,7 +248,7 @@ const DEMO_OPERACIONS_FRACCIONS = {
  * i les opcions triades als desplegables. Retorna una còpia de l'exercici amb el
  * `demoTipus` resolt (o `null` si encara falta alguna selecció).
  */
-export function resoldreDemoTipus(exercici, { operacio = null, xifresId = "", denominador = null, opcio = null } = {}) {
+export function resoldreDemoTipus(exercici, { operacio = null, xifresId = "", denominador = null, opcio = null, nombresSub = null } = {}) {
   if (!exercici) return exercici;
 
   let demoTipus;
@@ -250,6 +258,9 @@ export function resoldreDemoTipus(exercici, { operacio = null, xifresId = "", de
   } else if (exercici.id === "operacions-fraccions") {
     const resolutor = operacio && DEMO_OPERACIONS_FRACCIONS[operacio.id];
     demoTipus = resolutor ? resolutor({ denominador }) : null;
+  } else if (exercici.teNombres) {
+    // «Nombres» d'Infantil: cada subactivitat és una activitat diferent.
+    demoTipus = nombresSub ? `nombres-${nombresSub.id}` : null;
   } else if (exercici.opcio) {
     demoTipus = opcio ? exercici.demoBase : null;
   } else {
